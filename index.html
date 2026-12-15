@@ -18,7 +18,7 @@ label{display:block;font-size:14px}[hidden]{display:none!important}.small{font-s
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,56px);align-items:center}.desk h1{margin-bottom:18px}.lang{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:-8px 0 18px}.lang select{width:auto;min-width:150px}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,56px);align-items:center}.desk h1{margin-bottom:18px}.lang{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:-8px 0 18px}.lang select{width:auto;min-width:150px}.nav a{display:inline-flex;align-items:center;min-height:44px;color:#dcb269;font-weight:600;text-underline-offset:4px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:12px}form .w{grid-column:1/-1}.dark input,.dark select{color-scheme:dark}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"+";width:1.2em;color:var(--line);font-size:20px}details[open]>summary::before{content:"–"}
 .more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -28,6 +28,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-styl
 @media(max-width:700px){.desk{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band dark">
+<div class="nav"><a id="mlink" href="marriage.html" hidden>വിവാഹപ്പൊരുത്തം  Marriage matching</a></div>
 <label class="lang"><span id="l_lang">Language</span><select id="lang"></select></label>
 <div class="desk">
 <div><h1 id="h_title">Kundli maker</h1>
@@ -106,12 +107,12 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;fon
 </section>
 <div id="print"></div>
 <style>#print{display:none}@page{size:A4;margin:0}@media print{body>*:not(#print){display:none!important}body{background:#fff}#print{display:block}#print svg{display:block;width:210mm;height:296.8mm;break-after:page;font-family:"Noto Sans Malayalam",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
-<script src="core.js"></script><script src="text.js"></script><script src="report.js"></script><script src="i18n.js"></script><script src="report-ml.js"></script><script src="sky.js"></script><script src="vargas.js"></script><script src="book-ml.js"></script>
+<script src="places.js"></script><script src="core.js"></script><script src="text.js"></script><script src="report.js"></script><script src="i18n.js"></script><script src="report-ml.js"></script><script src="sky.js"></script><script src="vargas.js"></script><script src="book-ml.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const IN="Asia/Kolkata",P=[["Agra",27.18,78.01],["Ahmedabad",23.02,72.57],["Amritsar",31.63,74.87],["Bengaluru",12.97,77.59],["Bhopal",23.26,77.41],["Bhubaneswar",20.3,85.82],["Chandigarh",30.73,76.78],["Chennai",13.08,80.27],["Coimbatore",11.02,76.96],["Dehradun",30.32,78.03],["Delhi",28.61,77.21],["Guwahati",26.14,91.74],["Gwalior",26.22,78.18],["Hyderabad, India",17.39,78.49],["Indore",22.72,75.86],["Jaipur",26.91,75.79],["Jammu",32.73,74.86],["Jodhpur",26.24,73.02],["Kanpur",26.45,80.33],["Alappuzha",9.5,76.34],["Kannur",11.87,75.37],["Kasaragod",12.5,74.99],["Kochi",9.93,76.27],["Kollam",8.89,76.61],["Kottayam",9.59,76.52],["Kozhikode",11.26,75.78],["Malappuram",11.07,76.07],["Palakkad",10.78,76.65],["Thrissur",10.53,76.21],["Kolkata",22.57,88.36],["Lucknow",26.85,80.95],["Ludhiana",30.9,75.86],["Madurai",9.93,78.12],["Mangaluru",12.91,74.86],["Mumbai",19.08,72.88],["Mysuru",12.3,76.64],["Nagpur",21.15,79.09],["Nashik",20,73.79],["Patna",25.59,85.14],["Prayagraj",25.44,81.85],["Pune",18.52,73.86],["Raipur",21.25,81.63],["Rajkot",22.3,70.8],["Ranchi",23.34,85.31],["Shimla",31.1,77.17],["Srinagar",34.08,74.8],["Surat",21.17,72.83],["Thiruvananthapuram",8.52,76.94],["Ujjain",23.18,75.78],["Vadodara",22.31,73.18],["Varanasi",25.32,82.97],["Vijayawada",16.51,80.65],["Visakhapatnam",17.69,83.22],["Kathmandu",27.72,85.32,"Asia/Kathmandu"],["Colombo",6.93,79.86,"Asia/Colombo"],["Dhaka",23.81,90.41,"Asia/Dhaka"],["Karachi",24.86,67,"Asia/Karachi"],["Lahore",31.55,74.34,"Asia/Karachi"],["Dubai",25.2,55.27,"Asia/Dubai"],["Abu Dhabi",24.45,54.38,"Asia/Dubai"],["Sharjah",25.35,55.42,"Asia/Dubai"],["Doha",25.29,51.53,"Asia/Qatar"],["Riyadh",24.71,46.68,"Asia/Riyadh"],["Jeddah",21.49,39.19,"Asia/Riyadh"],["Mecca",21.39,39.86,"Asia/Riyadh"],["Kuwait City",29.38,47.99,"Asia/Kuwait"],["Manama",26.23,50.59,"Asia/Bahrain"],["Muscat",23.59,58.41,"Asia/Muscat"],["Singapore",1.35,103.82,"Asia/Singapore"],["London",51.51,-.13,"Europe/London"],["New York",40.71,-74.01,"America/New_York"],["Chicago",41.88,-87.63,"America/Chicago"],["San Francisco",37.77,-122.42,"America/Los_Angeles"],["Toronto",43.65,-79.38,"America/Toronto"],["Sydney",-33.87,151.21,"Australia/Sydney"]];
-const AL={"കോഴിക്കോട്":"Kozhikode","Calicut":"Kozhikode","കൊച്ചി":"Kochi","തിരുവനന്തപുരം":"Thiruvananthapuram","തൃശ്ശൂർ":"Thrissur","കണ്ണൂർ":"Kannur","മലപ്പുറം":"Malappuram","പാലക്കാട്":"Palakkad","കൊല്ലം":"Kollam","കോട്ടയം":"Kottayam","ആലപ്പുഴ":"Alappuzha","കാസർകോട്":"Kasaragod","दिल्ली":"Delhi","मुंबई":"Mumbai","சென்னை":"Chennai","دبي":"Dubai","دہلی":"Delhi","কলকাতা":"Kolkata","ঢাকা":"Dhaka"};
+const IN="Asia/Kolkata",P=PLACES;
+const AL=PLACE_ALIAS;
 $("places").innerHTML=P.map(p=>p[0]).concat(Object.keys(AL)).map(p=>`<option value="${p}">`).join("");
 try{$("zones").innerHTML=Intl.supportedValuesOf("timeZone").map(z=>`<option value="${z}">`).join("")}catch{}
 const F=["name","date","time","place","lat","lon","zone","fold","ayan","node","offset"],KEY="kundli-v1";
@@ -177,7 +178,7 @@ function turn(n){if(!doc)return;page=Math.max(0,Math.min(doc.pages.length-1,n));
 $("prev").onclick=()=>turn(page-1);$("next").onclick=()=>turn(page+1);$("jump").onchange=e=>turn(+e.target.value);$("parts").onclick=e=>{const b=e.target.closest("[data-p]");if(b)turn(+b.dataset.p)};
 $("zoom").onclick=()=>{const z=$("view").classList.toggle("big");$("zoom").textContent=tr(z?"fit":"enlarge");$("zoom").setAttribute("aria-pressed",z)};
 $("view").addEventListener("keydown",e=>{if(e.key==="ArrowRight")turn(page+1);if(e.key==="ArrowLeft")turn(page-1)});
-let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch{}canSave()})();
+$("mlink").hidden=!live;let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch{}canSave()})();
 $("save").onclick=async()=>{if(!doc)return;
  if(S.rlang==="ml"){$("print").innerHTML=doc.pages.map(p=>`<svg viewBox="0 0 595 842">${RP.svg(p)}</svg>`).join("");$("note").textContent=tr("print");const t=document.title;document.title="Jathakam";setTimeout(()=>{window.print();setTimeout(()=>document.title=t,1000)},150);return}
  const b=$("save"),nm=S.name.replace(/[^\p{L}\p{N} ]/gu,"").trim();b.disabled=true;

@@ -5,6 +5,8 @@ Vedic and Western birth charts in seven languages, with a life report of about 7
 | File | Purpose |
 |---|---|
 | `index.html` | Page, styles and app logic |
+| `marriage.html`, `match.js` | Marriage matching page and its rules |
+| `places.js` | Cities, coordinates and time zones |
 | `core.js` | Calculations: time zones, ayanamsa, houses, dasha |
 | `report.js` | English report, charts and PDF writer |
 | `book-ml.js` | Malayalam jathakam book |
