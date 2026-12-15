@@ -57,12 +57,12 @@ class Doc{
  // Runs one section. If it spills only a few lines onto an extra page, sets it slightly tighter.
  sec(fn){const n=this.pages.length,t=this.toc.length;for(const k of[1,.95,.91,.87]){this.pages.length=n;this.toc.length=t;this.fill.length=n+1;this.k=k;fn();if(this.pages.length<n+2||this.fill[this.pages.length]>240)break}this.k=1}
  raw(t,part){this.o=[];this.pages.push(this.o);this.y=60;if(t)this.toc.push({t,part,n:this.pages.length});return this}
- page(t,part,sub,cont){this.raw(cont?null:t,part);this.cur=[t,part];this.o.push(B(0,0,595,842,"#fffefb",null),T(MX,42,10,2,GOLD,part),L(MX,50,595-MX,50,.6,RULE),L(MX,800,595-MX,800,.6,RULE),T(MX,815,9,2,"#7a5a60",this.X.foot),T(595-MX,815,10,1,WINE,this.pages.length,2));
-  this.y=86;const z=(cont?18:27)*(this.X.z<1?.82:1);for(const l of wrap(t+(cont?this.X.cont:""),1,z,WD)){this.o.push(T(MX,this.y,z,1,WINE,l));this.y+=z*(this.X.z<1?1.3:1.08)}if(sub&&!cont)for(const l of wrap(sub,2,12.5,WD)){this.o.push(T(MX,this.y,12.5,2,GOLD,l));this.y+=16}this.y+=8;this.fill[this.pages.length]=this.y;return this}
+ page(t,part,sub,cont){this.raw(cont?null:t,part);this.cur=[t,part];this.o.push(B(0,0,595,842,"#fffefb",null),T(MX,42,10,2,GOLD,part),L(MX,50,595-MX,50,.6,RULE),L(MX,800,595-MX,800,.6,RULE),T(MX,815,9,2,"#7a5a60",this.X.foot),T(595-MX,815,10,1,WINE,this.pages.length,2));if(this.X.deco)this.X.deco(this);
+  this.y=86;const z=(cont?18:27)*(this.X.lh>1.5?.84:1);for(const l of wrap(t+(cont?this.X.cont:""),1,z,WD)){this.o.push(T(MX,this.y,z,1,this.col||WINE,l));this.y+=z*(this.X.lh>1.5?1.3:1.08)}if(sub&&!cont)for(const l of wrap(sub,2,12.5,WD)){this.o.push(T(MX,this.y,12.5,2,GOLD,l));this.y+=16}this.y+=8;this.fill[this.pages.length]=this.y;return this}
  need(h){if(this.y+h>BOT)this.page(this.cur[0],this.cur[1],null,true)}
  mark(){this.fill[this.pages.length]=this.y}
  p(s,o={}){s=art(s);const f=o.f||0,z=(o.z||11.5)*this.k*this.X.z,x=o.x??MX,w=o.w||WD,lh=z*this.X.lh,ls=wrap(s,f,z,w);for(const l of ls){if(!o.w)this.need(lh);this.o.push(T(x,this.y+z*.8,z,f,o.c||INK,l));this.y+=lh}this.y+=(o.g??7)*this.k;this.mark();return this}
- h(s,o={}){s=art(s);if(!o.w)this.need(52);this.y+=6*this.k;this.o.push(T(o.x??MX,this.y+11,13.5,1,WINE,s));this.y+=20*this.k;return this}
+ h(s,o={}){s=art(s);if(!o.w)this.need(52);this.y+=6*this.k;this.o.push(T(o.x??MX,this.y+11,13.5,1,this.col||WINE,s));this.y+=20*this.k;return this}
  ul(a){const z=11.5*this.X.z,q=z*this.X.lh;for(const s of a){const ls=wrap(s,0,z,WD-16);this.need(ls.length*q);this.o.push(diam(MX+4,this.y+5.6,2.6));for(const l of ls){this.o.push(T(MX+16,this.y+9.2,z,0,INK,l));this.y+=q}this.y+=3}this.y+=4;this.mark();return this}
  facts(a){const n=a.length,w=WD/n;this.o.push(B(MX,this.y,WD,42,PALE,RULE,.6));a.forEach(([k,v],i)=>{let z=12.5;while(tw(clean(v),1,z)>w-12)z-=.5;this.o.push(T(MX+9+i*w,this.y+15,9,2,"#7a5a60",k),T(MX+9+i*w,this.y+31,z,1,INK,v))});this.y+=54;this.mark();return this}
  table(cols,rows,o={}){const z=(o.z||10.5)*this.X.z,tot=cols.reduce((s,c)=>s+c[1],0),xs=[];let x=MX;for(const c of cols){xs.push(x);x+=c[1]/tot*WD}

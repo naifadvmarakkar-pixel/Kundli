@@ -79,6 +79,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;fon
 <div id="reader"><div>
 <p><b id="count">About 70 pages</b> <span id="h_intro"></span></p>
 <label style="margin-top:14px"><span id="l_rlang">Report language</span><select id="rlang"><option value="en">English</option><option value="ml">മലയാളം</option></select></label>
+<label style="margin-top:10px" id="motifbox"><span>റിപ്പോർട്ട് ശൈലി (Report style)</span><select id="motif"><option value="sky">ഗ്രഹങ്ങളും നക്ഷത്രങ്ങളും</option><option value="temple">വിളക്കും താമരയും</option></select></label>
 <div id="parts"></div>
 <button type="button" class="go" id="save" disabled>Save PDF</button>
 <p class="small" id="nosave" hidden></p>
@@ -105,7 +106,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;fon
 </section>
 <div id="print"></div>
 <style>#print{display:none}@page{size:A4;margin:0}@media print{body>*:not(#print){display:none!important}body{background:#fff}#print{display:block}#print svg{display:block;width:210mm;height:296.8mm;break-after:page;font-family:"Noto Sans Malayalam",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
-<script src="core.js"></script><script src="text.js"></script><script src="report.js"></script><script src="i18n.js"></script><script src="report-ml.js"></script>
+<script src="core.js"></script><script src="text.js"></script><script src="report.js"></script><script src="i18n.js"></script><script src="report-ml.js"></script><script src="sky.js"></script><script src="vargas.js"></script><script src="book-ml.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -114,7 +115,7 @@ const AL={"കോഴിക്കോട്":"Kozhikode","Calicut":"Kozhikode","�
 $("places").innerHTML=P.map(p=>p[0]).concat(Object.keys(AL)).map(p=>`<option value="${p}">`).join("");
 try{$("zones").innerHTML=Intl.supportedValuesOf("timeZone").map(z=>`<option value="${z}">`).join("")}catch{}
 const F=["name","date","time","place","lat","lon","zone","fold","ayan","node","offset"],KEY="kundli-v1";
-const S={name:"Example birth",date:"1990-08-15",time:"10:30",place:"Delhi",lat:"28.61",lon:"77.21",zone:IN,fold:"",ayan:"lahiri",node:"mean",offset:"",style:"north",varga:"d1",mine:false,lang:"",rlang:""};
+const S={name:"Example birth",date:"1990-08-15",time:"10:30",place:"Delhi",lat:"28.61",lon:"77.21",zone:IN,fold:"",ayan:"lahiri",node:"mean",offset:"",style:"north",varga:"d1",mine:false,lang:"",rlang:"",motif:"sky"};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch{}
 const hl=location.hash.slice(1);S.lang=L10N.names[hl]?hl:L10N.names[S.lang]?S.lang:L10N.names[(navigator.language||"en").slice(0,2)]?navigator.language.slice(0,2):"en";S.rlang=S.rlang||(S.lang==="ml"?"ml":"en");
 F.forEach(f=>$(f).value=S[f]);const tr=k=>L10N.t(S.lang,k),live=!window.claude;
@@ -164,10 +165,10 @@ function show(){
  $("sample").textContent=tr(S.mine?"mine":"example");
 }
 let job=0;const cx=document.createElement("canvas").getContext("2d"),MF='"Noto Sans Malayalam",sans-serif';
-async function report(){if(!last)return;const me=++job,ml=S.rlang==='ml';try{if(ml){font('ml');await Promise.race([Promise.all(['400','700'].map(w=>document.fonts.load(w+' 20px '+MF,'ജാതകം'))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});if(me!==job||!last)return;RP.kit.measure((s,f,z)=>{cx.font=(f===1?700:400)+' 100px '+MF;return cx.measureText(s).width*z/100})}const at=doc?.toc.filter(t=>t.n<=page+1).pop()?.t;doc=(ml?ML:RP).build({S,list:last.list,west:last.west,dasha:last.dasha,utc:last.utc,off:last.off,offText:ostr(last.off),ayan:last.ayan,now:Date.now(),signAt:(b,t)=>K.signAt(A,b,t,S.ayan)});RP.kit.measure(null);$('sheet').style.fontFamily=ml?MF:'';
+async function report(){if(!last)return;const me=++job,ml=S.rlang==='ml';try{if(ml){font('ml');await Promise.race([Promise.all(['400','700'].map(w=>document.fonts.load(w+' 20px '+MF,'ജാതകം'))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});if(me!==job||!last)return;RP.kit.measure((s,f,z)=>{cx.font=(f===1?700:400)+' 100px '+MF;return cx.measureText(s).width*z/95})}const at=doc?.toc.filter(t=>t.n<=page+1).pop()?.t;doc=(ml?BK:RP).build({S,A,list:last.list,west:last.west,dasha:last.dasha,utc:last.utc,off:last.off,offText:ostr(last.off),ayan:last.ayan,now:Date.now(),signAt:(b,t)=>K.signAt(A,b,t,S.ayan)});RP.kit.measure(null);$('sheet').style.fontFamily=ml?MF:'';
   page=Math.max(0,((doc.toc.find(t=>t.t===at)||doc.toc[0]).n)-1);$("count").textContent=`${doc.pages.length} ${tr("pages")}`;
   const parts=[...new Set(doc.toc.map(t=>t.part))];$("jump").innerHTML=parts.map(p=>p?`<optgroup label="${esc(p)}">${doc.toc.filter(t=>t.part===p).map(t=>`<option value="${t.n-1}">${t.n}. ${esc(t.t)}</option>`).join("")}</optgroup>`:`<option value="0">${esc(doc.toc[0].t)}</option>`).join("");
-  $("parts").innerHTML=parts.filter(p=>p&&p!=="Life report"&&p!=="ജീവിത റിപ്പോർട്ട്").map(p=>{const t=doc.toc.filter(t=>t.part===p);return`<button type="button" data-p="${t[0].n-1}">${esc(p)}<span>${t[0].n}</span></button>`}).join("");
+  $("parts").innerHTML=parts.filter(p=>p&&p!=="Life report"&&p!=="സമ്പൂർണ്ണ ജാതകം"&&p!=="വായിക്കുന്നതിനു മുൻപ്").map(p=>{const t=doc.toc.filter(t=>t.part===p);return`<button type="button" data-p="${t[0].n-1}">${esc(p)}<span>${t[0].n}</span></button>`}).join("");
   $("save").disabled=false;$("note").textContent=doc.nameDropped?"The English PDF supports Latin letters only, so the cover leaves out the name.":"";canSave();turn(page)}catch(e){RP.kit.measure(null);console.error(e);$("note").textContent=tr("eCalc")}}
 const canSave=()=>{const ml=S.rlang==="ml",ok=live||(dl&&!ml);$("save").hidden=!ok;$("nosave").hidden=ok;$("nosave").textContent=ml?"മലയാളം PDF സൂക്ഷിക്കാൻ വെബ്സൈറ്റ് ഉപയോഗിക്കുക.":"Saving is not available in this view."};
 function turn(n){if(!doc)return;page=Math.max(0,Math.min(doc.pages.length-1,n));$("sheet").innerHTML=RP.svg(doc.pages[page]);$("sheet").setAttribute("aria-label",`Report page ${page+1}: ${doc.pages[page].filter(o=>o[0]==="t").map(o=>o[6]).join(" ")}`);
@@ -178,7 +179,7 @@ $("zoom").onclick=()=>{const z=$("view").classList.toggle("big");$("zoom").textC
 $("view").addEventListener("keydown",e=>{if(e.key==="ArrowRight")turn(page+1);if(e.key==="ArrowLeft")turn(page-1)});
 let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch{}canSave()})();
 $("save").onclick=async()=>{if(!doc)return;
- if(S.rlang==="ml"){$("print").innerHTML=doc.pages.map(p=>`<svg viewBox="0 0 595 842">${RP.svg(p)}</svg>`).join("");$("note").textContent=tr("print");const t=document.title;document.title="Life report - Malayalam";setTimeout(()=>{window.print();setTimeout(()=>document.title=t,1000)},150);return}
+ if(S.rlang==="ml"){$("print").innerHTML=doc.pages.map(p=>`<svg viewBox="0 0 595 842">${RP.svg(p)}</svg>`).join("");$("note").textContent=tr("print");const t=document.title;document.title="Jathakam";setTimeout(()=>{window.print();setTimeout(()=>document.title=t,1000)},150);return}
  const b=$("save"),nm=S.name.replace(/[^\p{L}\p{N} ]/gu,"").trim();b.disabled=true;
  try{const file=`Life report${nm?" - "+nm:""}.pdf`,data=new Blob([RP.pdf(doc,"Life report"+(nm&&RP.fits(nm)?" for "+nm:""))],{type:"application/pdf"});
   if(dl)await dl.save({filename:file,data});else{const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}$("note").textContent=tr("saved")}
@@ -198,14 +199,15 @@ function applyLang(){const l=S.lang,d=document.documentElement,x=l!=="en",tx=(id
  for(const[i,k]of[["name"],["date"],["time"],["place"],["lat"],["lon"],["zone"],["fold","twice"],["ayan"],["node"],["offset"]])$(i).parentNode.firstChild.textContent=tr(k||i);
  $("place").placeholder=tr("placeph");$("offset").placeholder=tr("offph");["choose","first","second"].forEach((k,i)=>$("fold").options[i].textContent=tr(k));$("node").options[0].textContent=tr("mean");$("node").options[1].textContent=tr("true");
  tx("h_title","title");tx("h_more","more");tx("go","make");tx("h_vpos","vpos");tx("h_wpos","wpos");tx("h_life","life");tx("h_dasha","dasha");tx("h_intro","intro");tx("h_nodeath","nodeath");tx("h_foot","foot");tx("save","save");tx("prev","back");tx("next","next");tx("zoom",$("view").classList.contains("big")?"fit":"enlarge");tx("copy","copy");tx("l_lang","lang");tx("l_rlang","rlang");
- document.querySelectorAll("[data-k]").forEach(b=>b.textContent=tr(b.dataset.v));["graha","rashi","naks","house"].forEach((k,i)=>$("th1").cells[i].textContent=tr(k));["planet","sign","degree","house"].forEach((k,i)=>$("th2").cells[i].textContent=tr(k));$("prev").setAttribute("aria-label",tr("back"));$("next").setAttribute("aria-label",tr("next"));document.title=tr("title");$("rlang").value=S.rlang;showAcc()}
+ document.querySelectorAll("[data-k]").forEach(b=>b.textContent=tr(b.dataset.v));["graha","rashi","naks","house"].forEach((k,i)=>$("th1").cells[i].textContent=tr(k));["planet","sign","degree","house"].forEach((k,i)=>$("th2").cells[i].textContent=tr(k));$("prev").setAttribute("aria-label",tr("back"));$("next").setAttribute("aria-label",tr("next"));document.title=tr("title");$("rlang").value=S.rlang;$("motifbox").hidden=S.rlang!=="ml";showAcc()}
 $("lang").innerHTML=Object.entries(L10N.names).map(([k,v])=>`<option value="${k}" lang="${k}">${v}</option>`).join("");$("lang").value=S.lang;
-$("lang").onchange=e=>{S.lang=e.target.value;S.rlang=S.lang==="ml"?"ml":"en";save();applyLang();work()};$("rlang").onchange=e=>{S.rlang=e.target.value;page=0;doc=null;save();report()};
-applyLang();work();
+$("lang").onchange=e=>{S.lang=e.target.value;S.rlang=S.lang==="ml"?"ml":"en";save();applyLang();work()};$("motif").value=S.motif;$("motif").onchange=e=>{S.motif=e.target.value;save();report()};$("rlang").onchange=e=>{S.rlang=e.target.value;$("motifbox").hidden=S.rlang!=="ml";page=0;doc=null;save();report()};
+// The built-in ephemeris draws the first chart at once. The full library replaces it when it loads.
+A=Sky;applyLang();work();
+const verify=()=>{try{const e=K.selfCheck(A);acc=Math.max(...e);for(const b of["Sun","Mars","Venus"])acc=Math.max(acc,Math.abs(K.diff(K.west(A,Date.now(),0,0).list.find(p=>p.name===b).lon,K.west(Sky,Date.now(),0,0).list.find(p=>p.name===b).lon))*60/5)}catch(x){console.error(x);acc=99}showAcc()};
 const urls=["https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js","https://unpkg.com/astronomy-engine@2.1.19/astronomy.browser.min.js"];
-const load=i=>{if(i>=urls.length){say([tr("eLib")]);$("check").textContent=tr("failed");return}
- const s=document.createElement("script");s.src=urls[i];s.onerror=()=>load(i+1);s.onload=()=>{if(!window.Astronomy)return load(i+1);A=window.Astronomy;work();
-  try{const e=K.selfCheck(A),m=Math.max(...e);acc=m;showAcc()}catch(x){console.error(x);acc=99;showAcc()}};document.head.append(s)};
+const load=i=>{if(i>=urls.length){verify();return}
+ const s=document.createElement("script");s.src=urls[i];s.onerror=()=>load(i+1);s.onload=()=>{if(!window.Astronomy)return load(i+1);A=window.Astronomy;work();verify()};document.head.append(s)};
 load(0);
 }
 </script></body></html>

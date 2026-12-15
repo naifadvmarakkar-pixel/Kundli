@@ -1,13 +1,16 @@
 # Kundli maker
 
-Vedic and Western birth charts in seven languages, with a life report of about 70 pages in English and Malayalam. Everything runs in the visitor's browser. Birth details are not sent to any server.
+Vedic and Western birth charts in seven languages, with a life report of about 70 pages in English and 95 in Malayalam. Everything runs in the visitor's browser. Birth details are not sent to any server.
 
 | File | Purpose |
 |---|---|
 | `index.html` | Page, styles and app logic |
 | `core.js` | Calculations: time zones, ayanamsa, houses, dasha |
 | `report.js` | English report, charts and PDF writer |
-| `report-ml.js` | Malayalam report |
+| `book-ml.js` | Malayalam jathakam book |
+| `report-ml.js` | Malayalam text used by the book |
+| `sky.js` | Built-in ephemeris, used first and when the library cannot load |
+| `vargas.js` | 16 vargas, ashtakavarga, sunrise |
 | `text.js` | English interpretation text |
 | `i18n.js` | Interface text in seven languages |
 
