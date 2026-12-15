@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kundli maker</title>
+<meta name="claude:search" content="A birth chart calculator for Vedic and Western astrology in English, Malayalam, Hindi, Tamil, Arabic, Urdu and Bengali. Enter a birth date, time and place to see North Indian, South Indian or Western charts, planet positions, nakshatra and Vimshottari dasha, then read or save a life report of about 70 pages. Wine and gold design. Also called a janam kundali, janampatri or horoscope maker.">
+<meta name="description" content="Free Vedic and Western birth charts in seven languages, with a life report of about 70 pages in English and Malayalam.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--wine:#360919;--wine2:#4d1128;--gold:#dcb269;--pearl:#fff6e6;--bg:light-dark(#fffefb,#1c0610);--ink:light-dark(#2b1119,#f8e9d6);--line:light-dark(#a6782b,#b98d45);--soft:light-dark(#ead9c0,#47202c);--pale:light-dark(#f8efe1,#30101c);--hot:light-dark(#a3174a,#ff94b5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f,Mukta),Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--h,Marcellus),Georgia,serif;font-weight:400;line-height:1.08;margin:0}h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(27px,3.8vw,38px)}p{margin:0;max-width:66ch}
+.band{padding:clamp(26px,4vw,56px) max(16px,calc(50vw - 590px))}.dark{background:var(--wine);color:var(--pearl);--ink:#fff6e6;--bg:#4d1128;--line:#dcb269;--hot:#ff94b5;--soft:#6b2a41;--pale:#4d1128}
+input,select,button{font:inherit;font-size:16px;color:inherit;width:100%;height:46px;border:1px solid var(--line);border-radius:3px;background:var(--bg);padding:0 12px;margin:0;-webkit-appearance:none;appearance:none}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.45;cursor:default}.go{background:linear-gradient(#ecc988,#cf9f50);border-color:#f3dcae;color:#360919}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label{display:block;font-size:14px}[hidden]{display:none!important}.small{font-size:14px}.warn{border:1px solid var(--hot);border-radius:3px;padding:9px 12px;font-size:15px}
+:root.x h1,:root.x h2,:root.x #facts dd{line-height:1.35}:root.x #facts dd{font-size:clamp(20px,2.7vw,29px)}:root.x h1{font-size:clamp(30px,4.6vw,44px)}[dir=rtl] svg{direction:ltr}[dir=rtl] #lat,[dir=rtl] #lon,[dir=rtl] #offset,[dir=rtl] #zone{direction:ltr;text-align:right}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,56px);align-items:center}.desk h1{margin-bottom:18px}.lang{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:-8px 0 18px}.lang select{width:auto;min-width:150px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}form .w{grid-column:1/-1}.dark input,.dark select{color-scheme:dark}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"+";width:1.2em;color:var(--line);font-size:20px}details[open]>summary::before{content:"–"}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;margin-bottom:10px}.seg button{border-radius:0;padding:0 4px;line-height:1.15;margin-inline-start:-1px;font-size:15px}.seg button[aria-pressed=true]{background:var(--gold);color:#360919}
+#chart{display:block;width:100%;max-width:640px;margin:14px auto 0;aspect-ratio:1;font-family:"Times New Roman",Times,serif}
+#msgs{display:grid;gap:8px}#msgs:empty{display:none}
+@media(max-width:700px){.desk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark">
+<label class="lang"><span id="l_lang">Language</span><select id="lang"></select></label>
+<div class="desk">
+<div><h1 id="h_title">Kundli maker</h1>
+<form id="form" autocomplete="off">
+<label class="w">Name (optional)<input id="name" maxlength="60"></label>
+<label>Birth date<input id="date" type="date" min="1850-01-01" max="2149-12-31" required></label>
+<label>Birth time<input id="time" type="time" required></label>
+<label class="w">Birth place<input id="place" list="places" placeholder="Type a city"></label><datalist id="places"></datalist>
+<label>Latitude (north +)<input id="lat" required></label>
+<label>Longitude (east +)<input id="lon" required></label>
+<label class="w">Time zone<input id="zone" list="zones" required></label><datalist id="zones"></datalist>
+<label class="w" id="foldbox" hidden>This clock time happened twice<select id="fold"><option value="">Choose one</option><option value="0">The first time</option><option value="1">The second time</option></select></label>
+<details class="w"><summary id="h_more">More settings</summary><div class="more">
+<label>Ayanamsa<select id="ayan"><option value="lahiri">Lahiri</option><option value="kp">KP</option><option value="raman">Raman</option></select></label>
+<label>Rahu and Ketu<select id="node"><option value="mean">Mean node</option><option value="true">True node</option></select></label>
+<label class="w">UTC offset, if you know it<input id="offset" placeholder="Leave blank, or +05:30"></label>
+</div></details>
+<button class="go w" id="go">Make kundli and report</button>
+<div id="msgs" class="w" role="status"></div>
+<p class="small w" id="sample">The chart shown is an example birth. Replace it with your own. Your details stay in this browser.</p>
+</form></div>
+<div>
+<div class="seg"><button type="button" data-k="style" data-v="north">North Indian</button><button type="button" data-k="style" data-v="south">South Indian</button><button type="button" data-k="style" data-v="west">Western</button></div>
+<div class="seg" id="vargas"><button type="button" data-k="varga" data-v="d1">Rashi D1</button><button type="button" data-k="varga" data-v="d9">Navamsa D9</button></div>
+<svg id="chart" viewBox="0 0 400 400" role="img" aria-label="Birth chart"></svg>
+</div></div></section>
+<style>
+#facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 0 clamp(26px,4vw,48px);padding-bottom:22px;border-bottom:1px solid var(--line)}#facts dt{font-size:14px}#facts dd{margin:0;font:400 clamp(23px,3.2vw,36px)/1.1 var(--h,Marcellus),Georgia,serif;overflow-wrap:anywhere}#facts span{display:block;font:400 15px/1.4 var(--f,Mukta),sans-serif;margin-top:5px;color:var(--hot)}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}.two h2{margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;font-weight:400;font-size:14px;border-bottom:1px solid var(--line)}th,td{padding:8px 0;padding-inline-end:8px;vertical-align:top}td{border-bottom:1px solid var(--soft);font-variant-numeric:tabular-nums}td:first-child{font-weight:600}td:last-child,th:last-child{text-align:end;padding-inline-end:0}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){#facts{grid-template-columns:1fr 1fr}table{font-size:14px}}
+</style>
+<section class="band" id="result">
+<dl id="facts"></dl>
+<div class="two"><div><h2 id="h_vpos">Vedic positions</h2>
+<table><thead><tr id="th1"><th>Graha</th><th>Rashi</th><th>Nakshatra, pada</th><th>House</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div><h2 id="h_wpos">Western positions</h2>
+<table><thead><tr id="th2"><th>Planet</th><th>Sign</th><th>Degree</th><th>House</th></tr></thead><tbody id="wrows"></tbody></table><p class="small" id="wsys" style="margin-top:10px"></p></div></div>
+</section>
+<style>
+#reader{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,52px);align-items:start;margin-top:20px}
+#parts{display:grid;margin:18px 0}#parts button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start;border:0;border-bottom:1px solid var(--soft);border-radius:0;background:none;padding:0 2px;font-weight:400}#parts span{font-size:14px;opacity:.8;white-space:nowrap}#parts [aria-current=true]{color:var(--gold);font-weight:600}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:12px}.bar button{padding:0 14px}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}.foot button{width:auto;padding:0 18px}
+#view{overflow:auto;background:#fffefb;box-shadow:0 10px 34px #0007}#sheet{display:block;width:100%;aspect-ratio:595/842;font-family:"Times New Roman",Times,serif}#view.big{max-height:88vh}#view.big #sheet{width:190%}
+@media(max-width:760px){#reader{grid-template-columns:minmax(0,1fr)}#parts{grid-template-columns:1fr 1fr;column-gap:16px}#parts span{display:none}}
+</style>
+<section class="band dark" id="life">
+<h2 id="h_life">Your life report</h2>
+<div id="reader"><div>
+<p><b id="count">About 70 pages</b> <span id="h_intro"></span></p>
+<label style="margin-top:14px"><span id="l_rlang">Report language</span><select id="rlang"><option value="en">English</option><option value="ml">മലയാളം</option></select></label>
+<div id="parts"></div>
+<button type="button" class="go" id="save" disabled>Save PDF</button>
+<p class="small" id="nosave" hidden></p>
+<p class="small" id="note" role="status" style="margin-top:8px"></p>
+<p class="small" id="h_nodeath" style="margin-top:8px"></p>
+</div><div>
+<div class="bar"><button type="button" id="prev" aria-label="Previous page">Back</button><select id="jump" aria-label="Go to section"></select><button type="button" id="next" aria-label="Next page">Next</button></div>
+<div id="view" tabindex="0"><svg id="sheet" viewBox="0 0 595 842" role="img" aria-label="Report page"></svg></div>
+<div class="foot"><span id="where"></span><button type="button" id="zoom" aria-pressed="false">Enlarge</button></div>
+</div></div></section>
+<style>
+#dasha{margin-top:14px}#dasha details{border-bottom:1px solid var(--soft)}#dasha summary{display:grid;grid-template-columns:1.2em 5.4em minmax(0,1fr) auto;gap:8px;padding:8px 0}#dasha summary b{font-weight:600}#dasha i{display:block;height:10px;background:var(--line)}#dasha .now>summary i{background:var(--hot)}#dasha .now>summary b,#dasha li.now{color:var(--hot);font-weight:600}
+#dasha ul{list-style:none;margin:0 0 12px;padding:0;padding-inline-start:1.7em;columns:2;column-gap:40px}#dasha li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;break-inside:avoid;font-variant-numeric:tabular-nums}
+@media(max-width:700px){#dasha ul{columns:1}#dasha summary{grid-template-columns:1.2em 4.4em minmax(0,1fr) auto;font-size:15px}}
+.end{display:grid;gap:12px;margin-top:28px}.end button{max-width:220px}
+</style>
+<section class="band">
+<h2 id="h_dasha">Vimshottari dasha</h2>
+<p id="running" style="margin-top:10px"></p>
+<div id="dasha"></div>
+<div class="end"><button type="button" id="copy">Copy results</button>
+<p class="small" id="check">Checking accuracy on this device…</p>
+<p class="small" id="h_foot">Vedic houses are whole sign, and the dasha year is 365.25 days. Compare a few charts with Jagannatha Hora before relying on this page. A 1 arcminute change in the Moon can move dasha dates by up to about 9 days. Planet positions come from Astronomy Engine (MIT license). Astrological readings are a matter of belief, not established science.</p></div>
+</section>
+<div id="print"></div>
+<style>#print{display:none}@page{size:A4;margin:0}@media print{body>*:not(#print){display:none!important}body{background:#fff}#print{display:block}#print svg{display:block;width:210mm;height:296.8mm;break-after:page;font-family:"Noto Sans Malayalam",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+<script src="core.js"></script><script src="text.js"></script><script src="report.js"></script><script src="i18n.js"></script><script src="report-ml.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const IN="Asia/Kolkata",P=[["Agra",27.18,78.01],["Ahmedabad",23.02,72.57],["Amritsar",31.63,74.87],["Bengaluru",12.97,77.59],["Bhopal",23.26,77.41],["Bhubaneswar",20.3,85.82],["Chandigarh",30.73,76.78],["Chennai",13.08,80.27],["Coimbatore",11.02,76.96],["Dehradun",30.32,78.03],["Delhi",28.61,77.21],["Guwahati",26.14,91.74],["Gwalior",26.22,78.18],["Hyderabad, India",17.39,78.49],["Indore",22.72,75.86],["Jaipur",26.91,75.79],["Jammu",32.73,74.86],["Jodhpur",26.24,73.02],["Kanpur",26.45,80.33],["Alappuzha",9.5,76.34],["Kannur",11.87,75.37],["Kasaragod",12.5,74.99],["Kochi",9.93,76.27],["Kollam",8.89,76.61],["Kottayam",9.59,76.52],["Kozhikode",11.26,75.78],["Malappuram",11.07,76.07],["Palakkad",10.78,76.65],["Thrissur",10.53,76.21],["Kolkata",22.57,88.36],["Lucknow",26.85,80.95],["Ludhiana",30.9,75.86],["Madurai",9.93,78.12],["Mangaluru",12.91,74.86],["Mumbai",19.08,72.88],["Mysuru",12.3,76.64],["Nagpur",21.15,79.09],["Nashik",20,73.79],["Patna",25.59,85.14],["Prayagraj",25.44,81.85],["Pune",18.52,73.86],["Raipur",21.25,81.63],["Rajkot",22.3,70.8],["Ranchi",23.34,85.31],["Shimla",31.1,77.17],["Srinagar",34.08,74.8],["Surat",21.17,72.83],["Thiruvananthapuram",8.52,76.94],["Ujjain",23.18,75.78],["Vadodara",22.31,73.18],["Varanasi",25.32,82.97],["Vijayawada",16.51,80.65],["Visakhapatnam",17.69,83.22],["Kathmandu",27.72,85.32,"Asia/Kathmandu"],["Colombo",6.93,79.86,"Asia/Colombo"],["Dhaka",23.81,90.41,"Asia/Dhaka"],["Karachi",24.86,67,"Asia/Karachi"],["Lahore",31.55,74.34,"Asia/Karachi"],["Dubai",25.2,55.27,"Asia/Dubai"],["Abu Dhabi",24.45,54.38,"Asia/Dubai"],["Sharjah",25.35,55.42,"Asia/Dubai"],["Doha",25.29,51.53,"Asia/Qatar"],["Riyadh",24.71,46.68,"Asia/Riyadh"],["Jeddah",21.49,39.19,"Asia/Riyadh"],["Mecca",21.39,39.86,"Asia/Riyadh"],["Kuwait City",29.38,47.99,"Asia/Kuwait"],["Manama",26.23,50.59,"Asia/Bahrain"],["Muscat",23.59,58.41,"Asia/Muscat"],["Singapore",1.35,103.82,"Asia/Singapore"],["London",51.51,-.13,"Europe/London"],["New York",40.71,-74.01,"America/New_York"],["Chicago",41.88,-87.63,"America/Chicago"],["San Francisco",37.77,-122.42,"America/Los_Angeles"],["Toronto",43.65,-79.38,"America/Toronto"],["Sydney",-33.87,151.21,"Australia/Sydney"]];
+const AL={"കോഴിക്കോട്":"Kozhikode","Calicut":"Kozhikode","കൊച്ചി":"Kochi","തിരുവനന്തപുരം":"Thiruvananthapuram","തൃശ്ശൂർ":"Thrissur","കണ്ണൂർ":"Kannur","മലപ്പുറം":"Malappuram","പാലക്കാട്":"Palakkad","കൊല്ലം":"Kollam","കോട്ടയം":"Kottayam","ആലപ്പുഴ":"Alappuzha","കാസർകോട്":"Kasaragod","दिल्ली":"Delhi","मुंबई":"Mumbai","சென்னை":"Chennai","دبي":"Dubai","دہلی":"Delhi","কলকাতা":"Kolkata","ঢাকা":"Dhaka"};
+$("places").innerHTML=P.map(p=>p[0]).concat(Object.keys(AL)).map(p=>`<option value="${p}">`).join("");
+try{$("zones").innerHTML=Intl.supportedValuesOf("timeZone").map(z=>`<option value="${z}">`).join("")}catch{}
+const F=["name","date","time","place","lat","lon","zone","fold","ayan","node","offset"],KEY="kundli-v1";
+const S={name:"Example birth",date:"1990-08-15",time:"10:30",place:"Delhi",lat:"28.61",lon:"77.21",zone:IN,fold:"",ayan:"lahiri",node:"mean",offset:"",style:"north",varga:"d1",mine:false,lang:"",rlang:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch{}
+const hl=location.hash.slice(1);S.lang=L10N.names[hl]?hl:L10N.names[S.lang]?S.lang:L10N.names[(navigator.language||"en").slice(0,2)]?navigator.language.slice(0,2):"en";S.rlang=S.rlang||(S.lang==="ml"?"ml":"en");
+F.forEach(f=>$(f).value=S[f]);const tr=k=>L10N.t(S.lang,k),live=!window.claude;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let A=null,last=null,doc=null,page=0;const dim=v=>["result","dasha","chart","reader"].forEach(i=>$(i).style.opacity=v);
+const fmt=ms=>L10N.date(S.lang,ms),bn=n=>L10N.body(S.lang,n),sn=(i,w)=>L10N.sign(S.lang,i,w),rt=p=>p.retro?" "+L10N.retro(S.lang):"",lab=p=>L10N.abbr(S.lang,p.name,p.id)+(p.retro?L10N.retro(S.lang):"");
+const dms=d=>{const m=Math.floor(d*60+1e-9);const v=`${Math.floor(m/60)}°${String(m%60).padStart(2,"0")}′`;return L10N.rtl(S.lang)?"\u2066"+v+"\u2069":v};
+const ostr=o=>{const s=Math.abs(o)/1e3,p=n=>String(Math.floor(n)).padStart(2,"0");return"\u200e"+(o<0?"−":"+")+p(s/3600)+":"+p(s/60%60)+(s%60?":"+p(s%60):"")};
+const say=list=>$("msgs").innerHTML=list.map(m=>`<div class="warn">${esc(m)}</div>`).join("");
+const num=(v,max)=>{const s=v.trim().replace("−","-");const n=Number(s);return s&&Number.isFinite(n)&&Math.abs(n)<=max?n:null};
+function work(){
+ const bad=m=>{say([m]);dim(.3);last=null;doc=null;$("save").disabled=true};
+ $("foldbox").hidden=true;
+ const d=/^(\d{4})-(\d\d)-(\d\d)$/.exec(S.date),t=/^(\d\d):(\d\d)/.exec(S.time);
+ if(!d||+d[1]<1850||+d[1]>2149)return bad(tr("eDate"));
+ if(!t)return bad(tr("eTime"));
+ const lat=num(S.lat,89),lon=num(S.lon,180);
+ if(lat===null)return bad(tr("eLat"));
+ if(lon===null)return bad(tr("eLon"));
+ const local=Date.UTC(+d[1],d[2]-1,+d[3],+t[1],+t[2]),w=[];let m;
+ if(S.offset.trim()){const o=/^([+\-−]?)(\d{1,2}):?(\d\d)(?::(\d\d))?$/.exec(S.offset.trim());
+  if(!o||+o[2]>15||+o[3]>59||+(o[4]||0)>59)return bad(tr("eOff"));
+  const v=(o[2]*3600+o[3]*60+ +(o[4]||0))*1e3*(o[1]&&o[1]!=="+"?-1:1);m={utc:local-v,off:v};w.push(tr("wManual")+" "+ostr(v))}
+ else{let c;try{c=K.resolve(local,S.zone.trim())}catch{return bad(tr("eZone"))}
+  if(!c.length)return bad(tr("eNever"));
+  if(c.length>1){$("foldbox").hidden=false;if(S.fold==="")return bad(tr("eTwice"));m=c[+S.fold]}else m=c[0];
+  if(+d[1]<1970)w.push(tr("w1970")+" "+ostr(m.off));
+  if(/^Asia\/(Kolkata|Calcutta)$/.test(S.zone.trim())&&+d[1]<1956)w.push(tr("wCity"))}
+ if(Math.abs(lat)>66)w.push(tr("wPole"));
+ if(!A)return say([...w,tr("loading")]);
+ try{const c=K.chart(A,m.utc,lat,lon,S);const west=K.west(A,m.utc,lat,lon);c.list.forEach(p=>{const q=west.list.find(x=>x.name===p.name);if(q)p.wsign=q.sign});last={...c,...m,west,dasha:K.dasha(c.list[2].lon,m.utc)}}catch(e){console.error(e);return bad(tr("eCalc"))}
+ say(w);dim(1);show();setTimeout(report,30);
+}
+function draw(){
+ const w=S.style==="west",d9=S.varga==="d9",sv=$("chart"),en=S.lang==="en",sg=en?null:L10N.N[S.lang].s;$("vargas").hidden=w;sv.style.fontFamily=en?"":`"${L10N.fonts[S.lang]}",sans-serif`;
+ if(w)sv.innerHTML=RP.svg(RP.wheel(200,200,191,last.west,en?{}:{names:sg,small:10,lab}));else sv.innerHTML=RP.svg(RP.chart(18,18,364,last.list.map(p=>({...p,s:d9?p.nav:p.sign,retro:p.retro&&!d9})),S.style,{title:tr(d9?"d9":"d1"),...(en?{}:{lab,signs:sg,tight:L10N.rtl(S.lang)})}));
+ sv.setAttribute("aria-label",w?tr("west")+". "+last.west.list.map(p=>`${bn(p.name)}: ${sn(p.sign,1)}`).join(", "):`${tr(S.style)}, ${tr(S.varga)}. `+last.list.map(p=>`${bn(p.name)}: ${sn(d9?p.nav:p.sign)}`).join(", "));
+}
+const path=()=>{const n=Date.now(),a=[];let l=last.dasha,p;while((p=l.find(x=>x.start<=n&&n<x.end))){a.push(p);l=p.sub}return a};
+function show(){
+ draw();const g=last.list,W=last.west,as=Math.floor(W.asc/30),now=path(),en=S.lang==="en",sub=i=>en?K.EN[i]:"";
+ $("facts").innerHTML=[[tr("lagna"),sn(g[0].sign),sub(g[0].sign)||dms(g[0].deg)],[tr("moon"),sn(g[2].sign),sub(g[2].sign)||dms(g[2].deg)],[tr("nak"),L10N.nak(S.lang,g[2].nak),tr("pada")+" "+g[2].pada],[tr("wsun"),sn(W.list[0].sign,1),en?K.EN[as]+" rising":tr("rising")+": "+sn(as,1)]].map(([t,v,x])=>`<div><dt>${t}</dt><dd>${v}<span>${x}</span></dd></div>`).join("");
+ $("wrows").innerHTML=W.list.map(p=>`<tr><td>${bn(p.name)}${rt(p)}</td><td>${sn(p.sign,1)}</td><td>${dms(p.deg)}</td><td>${p.house}</td></tr>`).join("");$("wsys").textContent=`${tr("wsys")}, ${W.system}. ${en?"Rising":tr("rising")}: ${sn(as,1)} ${dms(W.asc%30)}`;
+ $("rows").innerHTML=g.map(p=>`<tr><td>${bn(p.name)}${rt(p)}</td><td>${sn(p.sign)} ${dms(p.deg)}</td><td>${L10N.nak(S.lang,p.nak)}, ${p.pada}</td><td>${p.house}</td></tr>`).join("");
+ $("running").textContent=(now.length?`${tr("running")}: ${now.map(p=>bn(p.lord)).join(" – ")} (${fmt(now[now.length-1].end)}). `:"")+tr("tap");
+ $("dasha").innerHTML=last.dasha.map(m=>`<details class="${m===now[0]?"now":""}" ${m===now[0]?"open":""}><summary><b>${bn(m.lord)}</b><i style="width:${m.years*5}%"></i><span>${new Date(m.start).getUTCFullYear()}–${new Date(m.end).getUTCFullYear()}</span></summary><ul>${m.sub.map(a=>`<li class="${a===now[1]?"now":""}"><span>${bn(a.lord)}</span><span>${fmt(a.start)} ${en?"to":"–"} ${fmt(a.end)}</span></li>`).join("")}</ul></details>`).join("");
+ $("sample").textContent=tr(S.mine?"mine":"example");
+}
+let job=0;const cx=document.createElement("canvas").getContext("2d"),MF='"Noto Sans Malayalam",sans-serif';
+async function report(){if(!last)return;const me=++job,ml=S.rlang==='ml';try{if(ml){font('ml');await Promise.race([Promise.all(['400','700'].map(w=>document.fonts.load(w+' 20px '+MF,'ജാതകം'))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});if(me!==job||!last)return;RP.kit.measure((s,f,z)=>{cx.font=(f===1?700:400)+' 100px '+MF;return cx.measureText(s).width*z/100})}const at=doc?.toc.filter(t=>t.n<=page+1).pop()?.t;doc=(ml?ML:RP).build({S,list:last.list,west:last.west,dasha:last.dasha,utc:last.utc,off:last.off,offText:ostr(last.off),ayan:last.ayan,now:Date.now(),signAt:(b,t)=>K.signAt(A,b,t,S.ayan)});RP.kit.measure(null);$('sheet').style.fontFamily=ml?MF:'';
+  page=Math.max(0,((doc.toc.find(t=>t.t===at)||doc.toc[0]).n)-1);$("count").textContent=`${doc.pages.length} ${tr("pages")}`;
+  const parts=[...new Set(doc.toc.map(t=>t.part))];$("jump").innerHTML=parts.map(p=>p?`<optgroup label="${esc(p)}">${doc.toc.filter(t=>t.part===p).map(t=>`<option value="${t.n-1}">${t.n}. ${esc(t.t)}</option>`).join("")}</optgroup>`:`<option value="0">${esc(doc.toc[0].t)}</option>`).join("");
+  $("parts").innerHTML=parts.filter(p=>p&&p!=="Life report"&&p!=="ജീവിത റിപ്പോർട്ട്").map(p=>{const t=doc.toc.filter(t=>t.part===p);return`<button type="button" data-p="${t[0].n-1}">${esc(p)}<span>${t[0].n}</span></button>`}).join("");
+  $("save").disabled=false;$("note").textContent=doc.nameDropped?"The English PDF supports Latin letters only, so the cover leaves out the name.":"";canSave();turn(page)}catch(e){RP.kit.measure(null);console.error(e);$("note").textContent=tr("eCalc")}}
+const canSave=()=>{const ml=S.rlang==="ml",ok=live||(dl&&!ml);$("save").hidden=!ok;$("nosave").hidden=ok;$("nosave").textContent=ml?"മലയാളം PDF സൂക്ഷിക്കാൻ വെബ്സൈറ്റ് ഉപയോഗിക്കുക.":"Saving is not available in this view."};
+function turn(n){if(!doc)return;page=Math.max(0,Math.min(doc.pages.length-1,n));$("sheet").innerHTML=RP.svg(doc.pages[page]);$("sheet").setAttribute("aria-label",`Report page ${page+1}: ${doc.pages[page].filter(o=>o[0]==="t").map(o=>o[6]).join(" ")}`);
+ const t=doc.toc.filter(t=>t.n<=page+1).pop();$("jump").value=t.n-1;$("where").textContent=`${page+1} / ${doc.pages.length}`;$("prev").disabled=!page;$("next").disabled=page===doc.pages.length-1;$("view").scrollTop=0;
+ document.querySelectorAll("[data-p]").forEach((b,i,a)=>b.setAttribute("aria-current",+b.dataset.p<=page&&!(a[i+1]&&+a[i+1].dataset.p<=page)))}
+$("prev").onclick=()=>turn(page-1);$("next").onclick=()=>turn(page+1);$("jump").onchange=e=>turn(+e.target.value);$("parts").onclick=e=>{const b=e.target.closest("[data-p]");if(b)turn(+b.dataset.p)};
+$("zoom").onclick=()=>{const z=$("view").classList.toggle("big");$("zoom").textContent=tr(z?"fit":"enlarge");$("zoom").setAttribute("aria-pressed",z)};
+$("view").addEventListener("keydown",e=>{if(e.key==="ArrowRight")turn(page+1);if(e.key==="ArrowLeft")turn(page-1)});
+let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch{}canSave()})();
+$("save").onclick=async()=>{if(!doc)return;
+ if(S.rlang==="ml"){$("print").innerHTML=doc.pages.map(p=>`<svg viewBox="0 0 595 842">${RP.svg(p)}</svg>`).join("");$("note").textContent=tr("print");const t=document.title;document.title="Life report - Malayalam";setTimeout(()=>{window.print();setTimeout(()=>document.title=t,1000)},150);return}
+ const b=$("save"),nm=S.name.replace(/[^\p{L}\p{N} ]/gu,"").trim();b.disabled=true;
+ try{const file=`Life report${nm?" - "+nm:""}.pdf`,data=new Blob([RP.pdf(doc,"Life report"+(nm&&RP.fits(nm)?" for "+nm:""))],{type:"application/pdf"});
+  if(dl)await dl.save({filename:file,data});else{const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}$("note").textContent=tr("saved")}
+ catch(e){$("note").textContent=e?.code==="declined"?"Not saved.":e?.code==="rate_limited"?"Please wait a moment, then try again.":"This view could not save the PDF. Try opening the page in Safari."}b.disabled=false};
+const read=()=>{F.forEach(f=>S[f]=$(f).value);S.mine=true;save();work()};
+$("form").addEventListener("change",e=>{const p=e.target.id==="place"&&P.find(p=>p[0].toLowerCase()===(AL[e.target.value.trim()]||e.target.value.trim()).toLowerCase());if(p){$("lat").value=p[1];$("lon").value=p[2];$("zone").value=p[3]||IN}if(["date","time","zone","place"].includes(e.target.id))$("fold").value="";
+ if(!S.mine&&e.target.id!=="name"&&$("name").value==="Example birth")$("name").value="";read();
+ if(e.target.id==="place"&&!p&&e.target.value.trim()&&last)say([tr("wPlace")])});
+$("form").addEventListener("submit",e=>{e.preventDefault();read();if(last)$("chart").scrollIntoView({block:"nearest"})});
+const seg=()=>document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",S[b.dataset.k]===b.dataset.v));
+document.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>{S[b.dataset.k]=b.dataset.v;save();seg();if(last)draw()}));seg();
+$("copy").addEventListener("click",async()=>{const b=$("copy");if(!last)return;const t=[S.name,`${S.date} ${S.time} ${S.place} (${S.lat}, ${S.lon}) UTC ${ostr(last.off)}`,`${tr("ayan")}: ${S.ayan} ${dms(last.ayan)}`,"",tr("vpos"),...last.list.map(p=>`${bn(p.name)}${rt(p)}: ${sn(p.sign)} ${dms(p.deg)}, ${L10N.nak(S.lang,p.nak)} ${p.pada}, ${tr("house")} ${p.house}`),"",tr("wpos"),...last.west.list.map(p=>`${bn(p.name)}${rt(p)}: ${sn(p.sign,1)} ${dms(p.deg)}, ${tr("house")} ${p.house}`),"",tr("dasha"),...last.dasha.map(m=>`${bn(m.lord)}: ${fmt(m.start)} – ${fmt(m.end)}`)].filter((x,i)=>i||x).join("\n");
+ try{await navigator.clipboard.writeText(t);b.textContent=tr("copied")}catch{b.textContent="✕"}setTimeout(()=>b.textContent=tr("copy"),2000)});
+let acc=null;const showAcc=()=>$("check").textContent=acc===null?tr("checking"):acc<1?`${tr("passed")} ${Math.max(.1,acc).toFixed(1)}`:tr("failed");
+function font(l){const f=L10N.fonts[l];if(!f||document.getElementById("f-"+l))return;const k=document.createElement("link");k.id="f-"+l;k.rel="stylesheet";k.href="https://fonts.googleapis.com/css2?family="+f.replace(/ /g,"+")+":wght@400;600;700&display=swap";document.head.append(k)}
+function applyLang(){const l=S.lang,d=document.documentElement,x=l!=="en",tx=(id,k)=>$(id).textContent=tr(k);d.lang=l;d.dir=L10N.rtl(l)?"rtl":"ltr";d.classList.toggle("x",x);font(l);d.style.setProperty("--f",x?`"${L10N.fonts[l]}"`:"Mukta");d.style.setProperty("--h",x?`"${L10N.fonts[l]}"`:"Marcellus");
+ for(const[i,k]of[["name"],["date"],["time"],["place"],["lat"],["lon"],["zone"],["fold","twice"],["ayan"],["node"],["offset"]])$(i).parentNode.firstChild.textContent=tr(k||i);
+ $("place").placeholder=tr("placeph");$("offset").placeholder=tr("offph");["choose","first","second"].forEach((k,i)=>$("fold").options[i].textContent=tr(k));$("node").options[0].textContent=tr("mean");$("node").options[1].textContent=tr("true");
+ tx("h_title","title");tx("h_more","more");tx("go","make");tx("h_vpos","vpos");tx("h_wpos","wpos");tx("h_life","life");tx("h_dasha","dasha");tx("h_intro","intro");tx("h_nodeath","nodeath");tx("h_foot","foot");tx("save","save");tx("prev","back");tx("next","next");tx("zoom",$("view").classList.contains("big")?"fit":"enlarge");tx("copy","copy");tx("l_lang","lang");tx("l_rlang","rlang");
+ document.querySelectorAll("[data-k]").forEach(b=>b.textContent=tr(b.dataset.v));["graha","rashi","naks","house"].forEach((k,i)=>$("th1").cells[i].textContent=tr(k));["planet","sign","degree","house"].forEach((k,i)=>$("th2").cells[i].textContent=tr(k));$("prev").setAttribute("aria-label",tr("back"));$("next").setAttribute("aria-label",tr("next"));document.title=tr("title");$("rlang").value=S.rlang;showAcc()}
+$("lang").innerHTML=Object.entries(L10N.names).map(([k,v])=>`<option value="${k}" lang="${k}">${v}</option>`).join("");$("lang").value=S.lang;
+$("lang").onchange=e=>{S.lang=e.target.value;S.rlang=S.lang==="ml"?"ml":"en";save();applyLang();work()};$("rlang").onchange=e=>{S.rlang=e.target.value;page=0;doc=null;save();report()};
+applyLang();work();
+const urls=["https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js","https://unpkg.com/astronomy-engine@2.1.19/astronomy.browser.min.js"];
+const load=i=>{if(i>=urls.length){say([tr("eLib")]);$("check").textContent=tr("failed");return}
+ const s=document.createElement("script");s.src=urls[i];s.onerror=()=>load(i+1);s.onload=()=>{if(!window.Astronomy)return load(i+1);A=window.Astronomy;work();
+  try{const e=K.selfCheck(A),m=Math.max(...e);acc=m;showAcc()}catch(x){console.error(x);acc=99;showAcc()}};document.head.append(s)};
+load(0);
+}
+</script></body></html>
