@@ -118,6 +118,7 @@ try{$("zones").innerHTML=Intl.supportedValuesOf("timeZone").map(z=>`<option valu
 const F=["name","date","time","place","lat","lon","zone","fold","ayan","node","offset"],KEY="kundli-v1";
 const S={name:"Example birth",date:"1990-08-15",time:"10:30",place:"Delhi",lat:"28.61",lon:"77.21",zone:IN,fold:"",ayan:"lahiri",node:"mean",offset:"",style:"north",varga:"d1",mine:false,lang:"",rlang:"",motif:"sky"};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch{}
+if(!S.ns){S.ns=1;if(S.style==="south")S.style="north"}
 const hl=location.hash.slice(1);S.lang=L10N.names[hl]?hl:L10N.names[S.lang]?S.lang:L10N.names[(navigator.language||"en").slice(0,2)]?navigator.language.slice(0,2):"en";S.rlang=S.rlang||(S.lang==="ml"?"ml":"en");
 F.forEach(f=>$(f).value=S[f]);const tr=k=>L10N.t(S.lang,k),live=!window.claude;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};

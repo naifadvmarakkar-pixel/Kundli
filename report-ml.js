@@ -52,7 +52,7 @@ function build(I){
  const{Doc,T,L,B,diam,circ,tw,sadeSati,c:{INK,WINE,GOLD,PALE,HOT},MX,WD,YR,DAY}=RP.kit,S=I.S,c=RP.analyse(I.list),by=c.by;
  const D=new Doc({foot:"പരമ്പരാഗത വ്യാഖ്യാനം, ചിന്തിക്കാൻ മാത്രം. വസ്തുതാപ്രസ്താവനയല്ല.",cont:" (തുടർച്ച)",lh:1.56,z:.92});
  const pn=n=>L10N.body("ml",n),sg=s=>L10N.sign("ml",s),nk=i=>L10N.nak("ml",i),H=n=>n+"-ാം ഭാവം",HL=n=>n+"-ാം ഭാവത്തിൽ",dt=ms=>L10N.date("ml",ms,{day:"numeric",month:"numeric",year:"numeric"}),my=ms=>L10N.date("ml",ms,{month:"short",year:"numeric"}),dm=d=>{const m=Math.floor(d*60+1e-9);return Math.floor(m/60)+"°"+String(m%60).padStart(2,"0")+"′"},li=a=>a.join(", "),cd=n=>CD[c.dig(n)][0],lordOf=s=>TX.sign[s][2];
- const style=S.style==="north"?"north":"south",o={lab:p=>L10N.abbr("ml",p.name,p.id)+(p.retro?"(വ)":""),signs:L10N.N.ml.s},G=I.list.map(p=>({...p,s:p.sign})),G9=I.list.map(p=>({...p,s:p.nav,retro:false}));
+ const style=S.style==="south"?"south":"north",o={lab:p=>L10N.abbr("ml",p.name,p.id)+(p.retro?"(വ)":""),signs:L10N.N.ml.s},G=I.list.map(p=>({...p,s:p.sign})),G9=I.list.map(p=>({...p,s:p.nav,retro:false}));
  const end=I.dasha[8].end,now=I.now>=I.utc&&I.now<end?I.now:I.utc,age=ms=>Math.max(0,Math.floor((ms-I.utc)/YR));
  const an=I.dasha.flatMap(m=>m.sub.map(a=>({...a,maha:m.lord}))).filter(a=>a.end>I.utc),cur=an.find(a=>a.start<=now&&now<a.end)||an[0],sc=Array.from({length:12},(_,i)=>c.score(i+1)),lv=v=>LV[v>=2?0:v>=0?1:2];
  const mini=x=>D.o.push(...RP.chart(595-MX-142,D.y+10,130,G,style,{...o,...x,title:"രാശി"}));
