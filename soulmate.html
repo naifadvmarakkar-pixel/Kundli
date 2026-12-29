@@ -35,7 +35,7 @@ label{display:block;font-size:14px}label.ck{display:flex;gap:10px;align-items:ce
 <p class="small" id="ex" data-t="ex" style="margin-top:12px"></p>
 </section>
 <section class="band" id="out">
-<div class="hero"><div><svg id="art" viewBox="0 0 300 400" role="img"></svg><p class="small" data-t="fun" style="margin-top:10px;text-align:center"></p></div>
+<div class="hero"><div><svg id="art" viewBox="0 0 300 400" role="img"></svg><p class="small" data-t="fun" style="margin-top:10px;text-align:center"></p><div class="act" style="justify-content:center"><button class="go" id="paint" data-t="paint"></button></div><p class="small" id="pmsg" role="status" style="text-align:center"></p><img id="painted" alt="" hidden style="display:block;width:100%;max-width:440px;margin:14px auto 0;border:1px solid var(--line)"></div>
 <div><h2 id="head"></h2><div id="tags"></div><div id="read"></div></div></div>
 </section>
 <section class="band tint"><h2 data-t="hhow"></h2><div id="how"></div><div class="act"><button id="print" data-t="print"></button></div></section>
@@ -46,7 +46,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#
 const X={home:["← ജാതകം","← Birth chart"],title:["ജീവിതപങ്കാളിയുടെ ചിത്രം","Soulmate sketch"],sub:["നിങ്ങളുടെ ജാതകത്തിലെ 7-ാം ഭാവവും ശുക്രനും പറയുന്ന പങ്കാളിയുടെ സ്വഭാവം, ഒരു ഛായാചിത്രമായി. വിനോദത്തിന് മാത്രം.","The partner your chart’s 7th house and Venus describe, drawn as a portrait. Just for fun."],
 name:["പേര് (നിർബന്ധമില്ല)","Name (optional)"],as:["ചിത്രം വരയ്ക്കേണ്ടത്","Draw the partner as"],w:["സ്ത്രീ","A woman"],m:["പുരുഷൻ","A man"],date:["ജനനത്തീയതി","Birth date"],time:["ജനനസമയം","Birth time"],place:["ജനനസ്ഥലം","Birth place"],go:["ചിത്രം വരയ്ക്കുക","Draw the sketch"],again:["മറ്റൊരു രീതിയിൽ","Draw another version"],
 ex:["ഉദാഹരണ ജനനവിവരം. നിങ്ങളുടേത് നൽകുക. ഒന്നും പുറത്തേക്ക് അയയ്ക്കുന്നില്ല.","Example birth details. Enter your own. Nothing leaves this browser."],fun:["സാങ്കല്പിക ചിത്രം. ഒരു ജാതകത്തിനും യഥാർത്ഥ മുഖം കാണിക്കാനാവില്ല.","An imagined drawing. No chart can show a real person’s face."],
-hhow:["ഈ ചിത്രം എങ്ങനെ ഉണ്ടാക്കുന്നു","How this sketch is made"],print:["PDF ആയി സൂക്ഷിക്കുക","Save as PDF"]};
+paint:["എഐ ഛായാചിത്രം വരയ്ക്കുക (Gemini)","Paint a realistic portrait (AI, Gemini)"],hhow:["ഈ ചിത്രം എങ്ങനെ ഉണ്ടാക്കുന്നു","How this sketch is made"],print:["PDF ആയി സൂക്ഷിക്കുക","Save as PDF"]};
 const S={lang:"ml",name:"",as:"w",date:"1995-02-14",time:"07:30",place:"Kochi",v:0,mine:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch{}if(/^#(ml|en)$/.test(location.hash))S.lang=location.hash.slice(1);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},t=(m,e)=>S.lang==="ml"?m:e,sg=i=>L10N.sign(S.lang,i),bn=n=>L10N.body(S.lang,n);
@@ -101,11 +101,11 @@ function draw(F){const R=rng(F.seed),M=(x,y)=>`${(+x).toFixed(1)} ${(+y).toFixed
   if(F.beard){h+=`<g clip-path="url(#fc)"><path d="M${M(150-W,cy+8)} C${M(150-W,chin-10)} ${M(150-30,chin+4)} 150 ${chin+4} C${M(150+30,chin+4)} ${M(150+W,chin-10)} ${M(150+W,cy+8)} L${M(150+W*.7,cy+20)} C${M(150+W*.6,my+16)} ${M(150+mw+6,my+4)} ${M(150+mw+6,my-8)} Q150 ${my-16} ${M(150-mw-6,my-8)} C${M(150-mw-6,my+4)} ${M(150-W*.6,my+16)} ${M(150-W*.7,cy+20)}Z" fill="${hc}" opacity="${F.beard>1?.75:.28}" filter="url(#b2)"/></g>`;
    if(F.beard>1){let d2="";for(let i=0;i<180;i++){const u=R(),x=150-W*.8+u*W*1.6,y=my+6+R()*(chin-my-4)*(1-Math.abs(u-.5)*.8);d2+=`M${M(x,y)} l${M(R()-.5,3)} `}h+=LN(d2,.6,"#100a06",.5)}}}
  h+=`<rect width="300" height="400" filter="url(#gr)"/><text x="284" y="390" text-anchor="end" font-family="Marcellus,serif" font-size="11" fill="#f3e9da" opacity=".8">${esc(F.sig)}</text>`;return h}
-let ch=null;
+let ch=null,FF=null;
 function run(){try{ch=chart();$("msg").innerHTML="";$("out").hidden=false}catch(e){if(typeof e!=="string")console.error(e);$("out").hidden=true;$("msg").innerHTML=`<div class="warn">${esc(typeof e==="string"?e:t("കണക്കുകൂട്ടാനായില്ല.","The calculation failed."))}</div>`;return false}
  const{list,c}=ch,by=c.by,s7=c.sign(7),l7=c.lord(7),ven=by.Venus.sign,mars=by.Mars.sign,mo=by.Moon.sign,woman=S.as==="w",v=S.v,sc=c.score(7);
  const F={woman,seed:Math.round(list[0].lon*997+by.Venus.lon*131)+v*7919,face:el(s7),eye:el(ven),brow:el(woman?mars:by[l7].sign),hair:(el(by[l7].sign)+v)%3,wavy:[3,2].includes(el(mo)),part:v%2,smile:sc>=2?2:sc>=0?1:0,beard:(el(by[l7].sign)+v)%3,sig:t("ജാതകചിത്രം","Kundli sketch")};
- $("art").innerHTML=draw(F);$("art").setAttribute("aria-label",t("ജാതകത്തിൽ നിന്ന് വരച്ച സാങ്കല്പിക പങ്കാളിയുടെ പെൻസിൽ ചിത്രം","An imagined portrait of a partner drawn from the chart"));
+ FF=F;$("painted").hidden=true;$("pmsg").textContent="";$("art").innerHTML=draw(F);$("art").setAttribute("aria-label",t("ജാതകത്തിൽ നിന്ന് വരച്ച സാങ്കല്പിക പങ്കാളിയുടെ പെൻസിൽ ചിത്രം","An imagined portrait of a partner drawn from the chart"));
  const FN=[["ഹൃദയാകൃതിയിലുള്ള, ഉറച്ച മുഖം","heart-shaped, strong face"],["ചതുരാകൃതിയിലുള്ള, ശാന്തമായ മുഖം","square, steady face"],["നീണ്ട, ഉയരമുള്ള മുഖം","long, slender face"],["വട്ടമുഖം, മൃദുഭാവം","round, gentle face"]],EN=[["തീക്ഷ്ണമായ കണ്ണുകൾ","bright, sharp eyes"],["ശാന്തമായ കണ്ണുകൾ","calm, steady eyes"],["ചിരിക്കുന്ന കണ്ണുകൾ","lively, smiling eyes"],["വലിയ, ആഴമുള്ള കണ്ണുകൾ","large, deep eyes"]];
  const n=esc(S.name.trim());$("head").textContent=n?t(`${n}യുടെ ജാതകം വരച്ച പങ്കാളി`,`The partner ${n}’s chart describes`):t("നിങ്ങളുടെ ജാതകം വരച്ച പങ്കാളി","The partner your chart describes");
  $("tags").innerHTML=[t(...FN[el(s7)]),t(...EN[el(ven)]),t(`7-ാം ഭാവം: ${sg(s7)}`,`7th house: ${sg(s7)}`),t(`ശുക്രൻ: ${sg(ven)}`,`Venus: ${sg(ven)}`)].map(x=>`<span class="tag">${x}</span>`).join("");
@@ -120,6 +120,11 @@ function lang(){document.documentElement.lang=S.lang;$("lang").value=S.lang;docu
 const read=()=>{for(const k of["name","as","date","time","place"])S[k]=$(k).value;S.mine=true;save()};
 document.querySelector(".f").addEventListener("change",()=>{read();run()});
 $("go").onclick=()=>{read();if(run())$("out").scrollIntoView()};$("again").onclick=()=>{S.v=(S.v+1)%12;save();run()};
-$("lang").onchange=e=>{S.lang=e.target.value;save();lang()};$("print").onclick=()=>window.print();lang();
+$("lang").onchange=e=>{S.lang=e.target.value;save();lang()};$("print").onclick=()=>window.print();
+$("paint").onclick=async()=>{if(!FF)return;const b=$("paint"),m=$("pmsg");b.disabled=true;m.textContent=t("വരയ്ക്കുന്നു… 10–30 സെക്കൻഡ്","Painting… 10 to 30 seconds");
+ try{const r=await fetch("/api/portrait",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({woman:FF.woman,face:FF.face,eye:FF.eye,hair:FF.hair,wavy:FF.wavy,beard:FF.beard,smile:FF.smile})}),j=await r.json().catch(()=>({}));
+  if(r.ok&&j.data){const im=$("painted");im.src=`data:${j.mime};base64,${j.data}`;im.alt=t("എഐ വരച്ച സാങ്കല്പിക ഛായാചിത്രം","An imagined AI portrait painting");im.hidden=false;m.textContent=t(`എഐ സൃഷ്ടിച്ച സാങ്കല്പിക മുഖം; യഥാർത്ഥ വ്യക്തിയല്ല. ഇന്ന് ബാക്കി: ${j.left}`,`An imagined face made by AI, not a real person. Left today: ${j.left}`)}
+  else m.textContent=({nokey:t("Gemini ഇതുവരെ ബന്ധിപ്പിച്ചിട്ടില്ല.","Gemini is not connected yet."),limit:t("ഇന്നത്തെ പരിധി കഴിഞ്ഞു. നാളെ വീണ്ടും ശ്രമിക്കുക.","Today’s limit is used up. Try again tomorrow.")})[j.error]||t("ചിത്രം ഉണ്ടാക്കാനായില്ല. പിന്നീട് ശ്രമിക്കുക.","The portrait could not be made. Try again later.")}
+ catch{m.textContent=t("ഇന്റർനെറ്റ് ബന്ധം പരിശോധിക്കുക.","Check the internet connection.")}b.disabled=false};lang();
 }
 </script></body></html>
