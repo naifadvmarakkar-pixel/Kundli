@@ -35,7 +35,7 @@ label{display:block;font-size:14px}label.ck{display:flex;gap:10px;align-items:ce
 <p class="small" id="ex" data-t="ex" style="margin-top:12px"></p>
 </section>
 <section class="band" id="out">
-<div class="hero"><div><svg id="art" viewBox="0 0 300 400" role="img"></svg><p class="small" data-t="fun" style="margin-top:10px;text-align:center"></p><div class="act" style="justify-content:center"><button class="go" id="paint" data-t="paint"></button></div><p class="small" id="pmsg" role="status" style="text-align:center"></p><img id="painted" alt="" hidden style="display:block;width:100%;max-width:440px;margin:14px auto 0;border:1px solid var(--line)"></div>
+<div class="hero"><div><svg id="art" viewBox="0 0 300 400" role="img"></svg><p class="small" data-t="fun" style="margin-top:10px;text-align:center"></p><div class="act" style="justify-content:center"><button class="go" id="paint" data-t="paint"></button></div><p class="small" id="pmsg" role="status" style="text-align:center"></p><img id="painted" alt="" hidden referrerpolicy="no-referrer" style="display:block;width:100%;max-width:440px;margin:14px auto 0;border:1px solid var(--line)"></div>
 <div><h2 id="head"></h2><div id="tags"></div><div id="read"></div></div></div>
 </section>
 <section class="band tint"><h2 data-t="hhow"></h2><div id="how"></div><div class="act"><button id="print" data-t="print"></button></div></section>
@@ -121,10 +121,17 @@ const read=()=>{for(const k of["name","as","date","time","place"])S[k]=$(k).valu
 document.querySelector(".f").addEventListener("change",()=>{read();run()});
 $("go").onclick=()=>{read();if(run())$("out").scrollIntoView()};$("again").onclick=()=>{S.v=(S.v+1)%12;save();run()};
 $("lang").onchange=e=>{S.lang=e.target.value;save();lang()};$("print").onclick=()=>window.print();
-$("paint").onclick=async()=>{if(!FF)return;const b=$("paint"),m=$("pmsg");b.disabled=true;m.textContent=t("വരയ്ക്കുന്നു… 10–30 സെക്കൻഡ്","Painting… 10 to 30 seconds");
- try{const r=await fetch("/api/portrait",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({woman:FF.woman,face:FF.face,eye:FF.eye,hair:FF.hair,wavy:FF.wavy,beard:FF.beard,smile:FF.smile})}),j=await r.json().catch(()=>({}));
-  if(r.ok&&j.data){const im=$("painted");im.src=`data:${j.mime};base64,${j.data}`;im.alt=t("എഐ വരച്ച സാങ്കല്പിക ഛായാചിത്രം","An imagined AI portrait painting");im.hidden=false;m.textContent=t(`എഐ സൃഷ്ടിച്ച സാങ്കല്പിക മുഖം; യഥാർത്ഥ വ്യക്തിയല്ല. ഇന്ന് ബാക്കി: ${j.left}`,`An imagined face made by AI, not a real person. Left today: ${j.left}`)}
-  else m.textContent=({nokey:t("Gemini ഇതുവരെ ബന്ധിപ്പിച്ചിട്ടില്ല.","Gemini is not connected yet."),limit:t("ഇന്നത്തെ പരിധി കഴിഞ്ഞു. നാളെ വീണ്ടും ശ്രമിക്കുക.","Today’s limit is used up. Try again tomorrow.")})[j.error]||t("ചിത്രം ഉണ്ടാക്കാനായില്ല. പിന്നീട് ശ്രമിക്കുക.","The portrait could not be made. Try again later.")}
- catch{m.textContent=t("ഇന്റർനെറ്റ് ബന്ധം പരിശോധിക്കുക.","Check the internet connection.")}b.disabled=false};lang();
+const PFACE=["a heart-shaped face with defined cheekbones","a square, steady face with a firm jaw","a long, slender oval face","a soft, round face"],PEYE=["bright, sharp almond eyes","calm, steady dark eyes","lively, smiling eyes","large, deep, expressive eyes"],PHAIR=["long dark hair falling past the shoulders","shoulder-length dark hair","dark hair tied in a neat bun"],PBEARD=["clean-shaven","light stubble","a short, well-kept beard"],PMOOD=["a calm, thoughtful expression","a gentle, warm expression","a soft, kind smile"];
+const prompt=F=>`Masterpiece realistic oil portrait painting, head and shoulders, of an imagined fictional South Asian ${F.woman?"woman":"man"} in their late twenties, ${PFACE[F.face]}, ${PEYE[F.eye]}, ${F.woman?PHAIR[F.hair]+(F.wavy?", softly wavy":""):"short dark hair, "+PBEARD[F.beard]}, ${PMOOD[F.smile]}, natural skin texture, modest elegant clothing, soft Rembrandt window light, fine detailed brushwork, visible canvas texture, warm muted palette, plain dark background, museum quality, highly detailed face, sharp focus. Not a real or famous person, no text, no watermark.`;
+const showImg=(src,m,note)=>new Promise((ok,no)=>{const im=$("painted"),tmp=new Image(),to=setTimeout(()=>{tmp.src="";no()},90000);tmp.onload=()=>{clearTimeout(to);im.src=src;im.alt=t("എഐ വരച്ച സാങ്കല്പിക ഛായാചിത്രം","An imagined AI portrait painting");im.hidden=false;m.textContent=note;ok()};tmp.onerror=()=>{clearTimeout(to);no()};tmp.src=src});
+$("paint").onclick=async()=>{if(!FF)return;const b=$("paint"),m=$("pmsg");b.disabled=true;m.textContent=t("വരയ്ക്കുന്നു… 10–40 സെക്കൻഡ്","Painting… 10 to 40 seconds");
+ const note=t("എഐ സൃഷ്ടിച്ച സാങ്കല്പിക മുഖം; യഥാർത്ഥ വ്യക്തിയല്ല.","An imagined face made by AI, not a real person.");
+ const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt(FF))}?model=flux&width=896&height=1152&seed=${FF.seed%1e6}&enhance=false&nologo=true&safe=true`;
+ try{await showImg(url,m,note+" "+t("ചിത്രം: Pollinations.ai (FLUX)","Image: Pollinations.ai (FLUX)"))}
+ catch{try{const r=await fetch("/api/portrait",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({woman:FF.woman,face:FF.face,eye:FF.eye,hair:FF.hair,wavy:FF.wavy,beard:FF.beard,smile:FF.smile})}),j=await r.json().catch(()=>({}));
+  if(r.ok&&j.data)await showImg(`data:${j.mime};base64,${j.data}`,m,note+" "+t("ചിത്രം: Gemini","Image: Gemini"));else throw 0}
+  catch{m.textContent=t("ചിത്രസേവനം ഇപ്പോൾ തിരക്കിലാണ്. അൽപം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക. മുകളിലെ വരച്ച ചിത്രം ഉപയോഗിക്കാം.","The image service is busy right now. Try again in a minute; the drawn portrait is still here.")}}
+ b.disabled=false};
+lang();
 }
 </script></body></html>
