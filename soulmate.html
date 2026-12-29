@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ml"><head><meta charset="utf-8">
+<title>ജീവിതപങ്കാളിയുടെ ചിത്രം</title>
+<meta name="description" content="A for-fun pencil portrait drawn from your birth chart's 7th house and Venus, with the partner traits tradition links to them. Malayalam and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+Malayalam:wght@400;600;700&family=Mukta:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--wine:#4a0d22;--gold:#dcb269;--pearl:#fff6e6;--bg:light-dark(#fffefb,#1c0610);--ink:light-dark(#2b1119,#f8e9d6);--line:light-dark(#a6782b,#b98d45);--soft:light-dark(#ead9c0,#47202c);--pale:light-dark(#f8efe1,#30101c);--bad:light-dark(#b23a2a,#ff9a86)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,"Noto Sans Malayalam",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,"Noto Sans Malayalam",Georgia,serif;font-weight:400;line-height:1.3;margin:0}h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:12px}h3{font-size:20px;margin:18px 0 4px}p{margin:0 0 8px;max-width:68ch}
+.band{padding:clamp(24px,4vw,52px) max(16px,calc(50vw - 590px))}.dark{background:var(--wine);color:var(--pearl);--ink:#fff6e6;--bg:#64203a;--line:#dcb269;--bad:#ffb3a3}.tint{background:var(--pale)}
+input,select,button{font:inherit;font-size:16px;color:inherit;width:100%;height:46px;border:1px solid var(--line);border-radius:3px;background:var(--bg);padding:0 12px;margin:0;-webkit-appearance:none;appearance:none}.dark input,.dark select{color-scheme:dark}
+button{cursor:pointer;font-weight:600}.go{background:linear-gradient(#ecc988,#cf9f50);border-color:#f3dcae;color:#360919}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}a{color:inherit;text-underline-offset:4px}
+label{display:block;font-size:14px}label.ck{display:flex;gap:10px;align-items:center;font-size:16px;min-height:44px}label.ck input{width:22px;height:22px;flex:none;-webkit-appearance:auto;appearance:auto;accent-color:#a6782b}[hidden]{display:none!important}.small{font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-8px 0 20px}.top a{min-height:44px;display:flex;align-items:center;color:var(--gold)}.top select{width:auto;min-width:130px}
+.f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}.f .w{grid-column:span 2}.act{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.act button{width:auto;padding:0 20px}
+.warn{border:1px solid var(--bad);border-radius:3px;padding:9px 12px;margin-top:12px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:start}#art{display:block;width:100%;max-width:440px;margin:auto;border:1px solid var(--line);box-shadow:0 10px 30px #0002}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:2px 10px;font-size:14px;margin:0 6px 6px 0}
+@media(max-width:700px){.f{grid-template-columns:1fr 1fr}.hero{grid-template-columns:minmax(0,1fr)}}
+@media print{.dark,.act{display:none!important}body{background:#fff;color:#2b1119}}
+</style></head><body>
+<section class="band dark">
+<div class="top"><a href="./" data-t="home"></a><label><select id="lang" aria-label="Language"><option value="ml">മലയാളം</option><option value="en">English</option></select></label></div>
+<h1 data-t="title" style="margin-bottom:8px"></h1><p data-t="sub" style="margin-bottom:18px"></p>
+<div class="f">
+<label class="w"><span data-t="name"></span><input id="name" maxlength="40"></label>
+<label class="w"><span data-t="as"></span><select id="as"><option value="w"></option><option value="m"></option></select></label>
+<label><span data-t="date"></span><input type="date" id="date"></label>
+<label><span data-t="time"></span><input type="time" id="time"></label>
+<label class="w"><span data-t="place"></span><input id="place" list="places"></label>
+</div><datalist id="places"></datalist>
+<div id="msg" role="status"></div>
+<div class="act"><button class="go" id="go" data-t="go"></button><button id="again" data-t="again"></button></div>
+<p class="small" id="ex" data-t="ex" style="margin-top:12px"></p>
+</section>
+<section class="band" id="out">
+<div class="hero"><div><svg id="art" viewBox="0 0 300 400" role="img"></svg><p class="small" data-t="fun" style="margin-top:10px;text-align:center"></p></div>
+<div><h2 id="head"></h2><div id="tags"></div><div id="read"></div></div></div>
+</section>
+<section class="band tint"><h2 data-t="hhow"></h2><div id="how"></div><div class="act"><button id="print" data-t="print"></button></div></section>
+<script src="places.js"></script><script src="core.js"></script><script src="text.js"></script><script src="report.js"></script><script src="i18n.js"></script><script src="report-ml.js"></script><script src="sky.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),KEY="soulmate-v1",SG=ML.check.SG;
+const X={home:["← ജാതകം","← Birth chart"],title:["ജീവിതപങ്കാളിയുടെ ചിത്രം","Soulmate sketch"],sub:["നിങ്ങളുടെ ജാതകത്തിലെ 7-ാം ഭാവവും ശുക്രനും പറയുന്ന പങ്കാളിയുടെ സ്വഭാവം, ഒരു പെൻസിൽ ചിത്രമായി. വിനോദത്തിന് മാത്രം.","The partner your chart’s 7th house and Venus describe, drawn as a pencil portrait. Just for fun."],
+name:["പേര് (നിർബന്ധമില്ല)","Name (optional)"],as:["ചിത്രം വരയ്ക്കേണ്ടത്","Draw the partner as"],w:["സ്ത്രീ","A woman"],m:["പുരുഷൻ","A man"],date:["ജനനത്തീയതി","Birth date"],time:["ജനനസമയം","Birth time"],place:["ജനനസ്ഥലം","Birth place"],go:["ചിത്രം വരയ്ക്കുക","Draw the sketch"],again:["മറ്റൊരു രീതിയിൽ","Draw another version"],
+ex:["ഉദാഹരണ ജനനവിവരം. നിങ്ങളുടേത് നൽകുക. ഒന്നും പുറത്തേക്ക് അയയ്ക്കുന്നില്ല.","Example birth details. Enter your own. Nothing leaves this browser."],fun:["സാങ്കല്പിക ചിത്രം. ഒരു ജാതകത്തിനും യഥാർത്ഥ മുഖം കാണിക്കാനാവില്ല.","An imagined drawing. No chart can show a real person’s face."],
+hhow:["ഈ ചിത്രം എങ്ങനെ ഉണ്ടാക്കുന്നു","How this sketch is made"],print:["PDF ആയി സൂക്ഷിക്കുക","Save as PDF"]};
+const S={lang:"ml",name:"",as:"w",date:"1995-02-14",time:"07:30",place:"Kochi",v:0,mine:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch{}if(/^#(ml|en)$/.test(location.hash))S.lang=location.hash.slice(1);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},t=(m,e)=>S.lang==="ml"?m:e,sg=i=>L10N.sign(S.lang,i),bn=n=>L10N.body(S.lang,n);
+$("places").innerHTML=PLACES.map(p=>p[0]).concat(Object.keys(PLACE_ALIAS)).map(p=>`<option value="${p}">`).join("");
+const place=v=>{const k=(PLACE_ALIAS[v.trim()]||v.trim()).toLowerCase();return PLACES.find(p=>p[0].toLowerCase()===k)};
+const EL={fire:0,earth:1,air:2,water:3},el=s=>EL[TX.sign[s][0]];
+function chart(){const d=/^(\d{4})-(\d\d)-(\d\d)$/.exec(S.date),c=/^(\d\d):(\d\d)/.exec(S.time);if(!d||!c||+d[1]<1900)throw t("ജനനത്തീയതിയും സമയവും നൽകുക.","Enter the birth date and time.");
+ const pl=place(S.place);if(!pl)throw t("സ്ഥലം പട്ടികയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക.","Choose a place from the list, or the nearest listed city.");
+ const n=new Date(),age=n.getFullYear()-d[1]-((n.getMonth()+1)*100+n.getDate()<d[2]*100+ +d[3]?1:0);if(age<18)throw t("ഈ ഉപകരണം 18 വയസ്സ് പൂർത്തിയായവർക്ക് മാത്രം.","This tool is only for adults aged 18 or over.");
+ const r=K.resolve(Date.UTC(+d[1],d[2]-1,+d[3],+c[1],+c[2]),pl[3]||"Asia/Kolkata");if(!r.length)throw t("ഈ സമയം അവിടെ ഉണ്ടായിട്ടില്ല.","That clock time did not happen there.");
+ const ch=K.chart(Sky,r[0].utc,pl[1],pl[2],{ayan:"lahiri",node:"mean"});return{list:ch.list,c:RP.analyse(ch.list)}}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
+// ---------- pencil portrait ----------
+function draw(F){const R=rng(F.seed),j=a=>a+(R()-.5)*2.4,P=(d,w=1.5,o=.75)=>[0,1].map(k=>`<path d="${d.replace(/-?\d+(\.\d+)?/g,v=>k?(+v+(R()-.5)*1.6).toFixed(1):v)}" fill="none" stroke="#2f2a26" stroke-width="${k?w*.6:w}" stroke-linecap="round" stroke-linejoin="round" opacity="${k?o*.55:o}"/>`).join(""),M=(x,y)=>`${x.toFixed(1)} ${y.toFixed(1)}`;
+ const W=[66,64,58,70][F.face],top=96,chin=[300,296,314,306][F.face],jaw=[.78,.98,.7,.55][F.face],cy=[205,212,208,196][F.face];
+ const side=s=>`C${M(150+s*W*.95,top)} ${M(150+s*W,top+55)} ${M(150+s*W,cy)} C${M(150+s*W,cy+50)} ${M(150+s*W*jaw,chin-12)} ${M(150,chin)}`;
+ const face=`M150 ${top} ${side(1)} M150 ${top} ${side(-1)}`;let h=`<defs><filter id="pn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${F.seed%97}"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter><filter id="bl"><feGaussianBlur stdDeviation="9"/></filter><radialGradient id="pg" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fbf6ec"/><stop offset="1" stop-color="#e9dfcd"/></radialGradient></defs><rect width="300" height="400" fill="url(#pg)"/>`;
+ for(let i=0;i<70;i++){const x=R()*300,y=R()*400;h+=`<path d="M${M(x,y)}l${M(4+R()*8,-2-R()*4)}" stroke="#2f2a26" stroke-width=".4" opacity=".06"/>`}
+ h+=`<g filter="url(#pn)">`;
+ // back hair
+ if(F.woman&&F.hair!==2){const L=F.hair===0?370:F.hair===1?318:0;let d="";for(const s of[-1,1])for(let k=0;k<8;k++){const o=k*3.2,wv=F.wavy?(k%2?9:-9):0,x1=150+s*(W+10+o*.6),x2=150+s*(W+8+o*.4+(F.wavy?6:0));if(!L)continue;d+=`M${M(150+s*(6+k*5),top-14+k*1.5)} C${M(150+s*(W+12+o*.3),top-14+o)} ${M(x1,cy-30)} ${M(x1+s*wv*.3,cy+30)} S${M(x2-s*wv,(cy+L)/2+40)} ${M(x2-s*(6+o*.5),L-o*1.5)} `}h+=`<path d="${d}" fill="none" stroke="#2f2a26" stroke-width=".9" opacity=".55"/>`}
+ // shading
+ h+=`<g filter="url(#bl)" opacity=".18"><ellipse cx="${150-W*.72}" cy="${cy+25}" rx="16" ry="38" fill="#3b3128"/><ellipse cx="${150+W*.72}" cy="${cy+25}" rx="16" ry="38" fill="#3b3128"/><ellipse cx="150" cy="${chin+22}" rx="${W*.6}" ry="16" fill="#3b3128"/></g>`;
+ // neck and shoulders
+ h+=P(`M${M(150-W*.42,chin-18)} C${M(150-W*.42,chin+20)} ${M(150-W*.45,chin+38)} ${M(150-W*.5,chin+48)} M${M(150+W*.42,chin-18)} C${M(150+W*.42,chin+20)} ${M(150+W*.45,chin+38)} ${M(150+W*.5,chin+48)} M${M(150-W*.5,chin+48)} C${M(90,chin+58)} ${M(40,chin+70)} ${M(14,400)} M${M(150+W*.5,chin+48)} C${M(210,chin+58)} ${M(260,chin+70)} ${M(286,400)}`,1.4);
+ h+=F.woman?P(`M${M(150-W*.55,chin+52)} Q150 ${chin+88} ${M(150+W*.55,chin+52)}`,1,.5):P(`M${M(150-W*.35,chin+52)} L150 ${chin+80} L${M(150+W*.35,chin+52)}`,1.1,.55);
+ // ears
+ for(const s of[-1,1])h+=P(`M${M(150+s*W*.98,cy-22)} C${M(150+s*(W+14),cy-30)} ${M(150+s*(W+16),cy+8)} ${M(150+s*W*.98,cy+16)}`,1.3);
+ h+=P(face,1.8,.85);
+ // eyes
+ const ey=cy-18,ex=[33,31,34,32][F.eye],es=[13,14,16,15][F.eye],eh=[4.4,5.6,6.4,7][F.eye],tilt=[-2.5,0,-1,1.5][F.eye];
+ for(const s of[-1,1]){const x=150+s*ex,a=x-s*es,b=x+s*es;h+=P(`M${M(a,ey+tilt*0)} Q${M(x,ey-eh*2)} ${M(b,ey-tilt)} Q${M(x,ey+eh*1.25)} ${M(a,ey)}`,1.4,.9);
+  h+=`<circle cx="${x+s*1.2}" cy="${ey-eh*.25}" r="${eh*.95}" fill="#2f2a26" opacity=".72"/><circle cx="${x+s*1.2-1.5}" cy="${ey-eh*.6}" r="1.4" fill="#fbf6ec"/>`;
+  if(F.woman)h+=P(`M${M(b,ey-tilt)} l${M(s*4,-3)} M${M(b-s*3,ey-tilt-eh*.9)} l${M(s*3,-3)}`,.9,.7);
+  const by=ey-eh*2-[10,8,11,9][F.brow],bw=F.woman?1.3:2.6;h+=P(`M${M(x-s*es*1.15,by+4)} Q${M(x-s*2,by-[5,2,6,3][F.brow])} ${M(x+s*es*1.1,by+[1,4,2,3][F.brow])}`,bw,.8)}
+ // nose
+ const ny=cy+22;h+=P(`M${M(144,ey+4)} C${M(142,ny-12)} ${M(140,ny-4)} ${M(141,ny)} M${M(140,ny+2)} q${M(-4,2,)} ${M(0,5)} M${M(160,ny+2)} q${M(4,2)} ${M(0,5)} M${M(145,ny+7)} q5 3 10 0`,1.1,.65);
+ // mouth
+ const my=ny+28,mw=F.woman?19:21,sm=F.smile;h+=P(`M${M(150-mw,my)} Q150 ${my+4+sm*5} ${M(150+mw,my)}`,1.5,.85)+P(`M${M(150-mw*.85,my)} Q${M(144,my-6)} 150 ${my-3} Q${M(156,my-6)} ${M(150+mw*.85,my)}`,1,.5)+(F.woman?P(`M${M(150-mw*.7,my+3+sm*2)} Q150 ${my+12+sm*4} ${M(150+mw*.7,my+3+sm*2)}`,.9,.4):"");
+ if(sm>1)for(const s of[-1,1])h+=P(`M${M(150+s*(mw+4),my-6)} q${M(s*3,5)} 0 ${11}`,.8,.4);
+ // front hair
+ if(F.woman){if(F.hair===2)h+=`<ellipse cx="150" cy="${top-24}" rx="25" ry="20" fill="none" stroke="#2f2a26" stroke-width="1.3" opacity=".7"/><path d="M130 ${top-26} q20 -14 40 0 M134 ${top-16} q16 -10 32 0" fill="none" stroke="#2f2a26" stroke-width=".8" opacity=".5"/>`;
+  const px=150+(F.part?-12:4);let d="";for(const s of[-1,1])for(let k=0;k<7;k++){const o=k*3.5;d+=`M${M(px,top-12+k*.6)} C${M(px+s*(W*.55+o),top-16+o*.4)} ${M(150+s*(W+6),top+12+o)} ${M(150+s*(W+3-o*.3),cy-18+o*1.6)} `}h+=P(d,1,.6)}
+ else{const ht=top-8;let d=`M${M(150-W-1,cy-34)} C${M(150-W-6,ht-26)} ${M(150+W+6,ht-26)} ${M(150+W+1,cy-34)} M${M(150-W+6,top+24)} Q150 ${top+(F.part?4:12)} ${M(150+W-6,top+24)}`;for(let k=0;k<14;k++){const x=150-W+10+k*(W*2-20)/13,y0=top+20-Math.sin(k/13*Math.PI)*8;d+=` M${M(x,y0)} q${M(3+R()*3,-12)} ${M(8+R()*4,-24-Math.sin(k/13*Math.PI)*8)}`}h+=P(d,1.1,.6);
+  if(F.beard){for(let i=0;i<260;i++){const a=Math.PI*(.12+R()*.76),r=.82+R()*.2,x=150+Math.cos(a)*W*r*(1-(F.beard>1?0:.15)),y=cy+20+Math.sin(a)*(chin-cy-12)*r;if(y>my-14&&!(Math.abs(x-150)<mw+3&&y<my+8))h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r=".7" fill="#2f2a26" opacity="${F.beard>1?.5:.25}"/>`}
+   if(F.beard>1)h+=P(`M${M(150-mw-6,my-9)} Q150 ${my-17} ${M(150+mw+6,my-9)}`,2.4,.55)}}
+ h+=`</g><text x="284" y="390" text-anchor="end" font-family="Marcellus,serif" font-size="11" fill="#6b5c4c">${esc(F.sig)}</text>`;return h}
+let ch=null;
+function run(){try{ch=chart();$("msg").innerHTML="";$("out").hidden=false}catch(e){if(typeof e!=="string")console.error(e);$("out").hidden=true;$("msg").innerHTML=`<div class="warn">${esc(typeof e==="string"?e:t("കണക്കുകൂട്ടാനായില്ല.","The calculation failed."))}</div>`;return false}
+ const{list,c}=ch,by=c.by,s7=c.sign(7),l7=c.lord(7),ven=by.Venus.sign,mars=by.Mars.sign,mo=by.Moon.sign,woman=S.as==="w",v=S.v,sc=c.score(7);
+ const F={woman,seed:Math.round(list[0].lon*997+by.Venus.lon*131)+v*7919,face:el(s7),eye:el(ven),brow:el(woman?mars:by[l7].sign),hair:(el(by[l7].sign)+v)%3,wavy:[3,2].includes(el(mo)),part:v%2,smile:sc>=2?2:sc>=0?1:0,beard:(el(by[l7].sign)+v)%3,sig:t("ജാതകചിത്രം","Kundli sketch")};
+ $("art").innerHTML=draw(F);$("art").setAttribute("aria-label",t("ജാതകത്തിൽ നിന്ന് വരച്ച സാങ്കല്പിക പങ്കാളിയുടെ പെൻസിൽ ചിത്രം","An imagined pencil portrait of a partner drawn from the chart"));
+ const FN=[["ഹൃദയാകൃതിയിലുള്ള, ഉറച്ച മുഖം","heart-shaped, strong face"],["ചതുരാകൃതിയിലുള്ള, ശാന്തമായ മുഖം","square, steady face"],["നീണ്ട, ഉയരമുള്ള മുഖം","long, slender face"],["വട്ടമുഖം, മൃദുഭാവം","round, gentle face"]],EN=[["തീക്ഷ്ണമായ കണ്ണുകൾ","bright, sharp eyes"],["ശാന്തമായ കണ്ണുകൾ","calm, steady eyes"],["ചിരിക്കുന്ന കണ്ണുകൾ","lively, smiling eyes"],["വലിയ, ആഴമുള്ള കണ്ണുകൾ","large, deep eyes"]];
+ const n=esc(S.name.trim());$("head").textContent=n?t(`${n}യുടെ ജാതകം വരച്ച പങ്കാളി`,`The partner ${n}’s chart describes`):t("നിങ്ങളുടെ ജാതകം വരച്ച പങ്കാളി","The partner your chart describes");
+ $("tags").innerHTML=[t(...FN[el(s7)]),t(...EN[el(ven)]),t(`7-ാം ഭാവം: ${sg(s7)}`,`7th house: ${sg(s7)}`),t(`ശുക്രൻ: ${sg(ven)}`,`Venus: ${sg(ven)}`)].map(x=>`<span class="tag">${x}</span>`).join("");
+ const en=S.lang!=="ml";$("read").innerHTML=`<h3>${t("സ്വഭാവം","Nature")}</h3><p>${en?`Someone who meets life ${TX.sign[s7][3]}. ${TX.sign[s7][4].replace(/\bYou\b/g,"They").replace(/\byou\b/g,"them").replace(/\byour\b/gi,"their")}`:`${SG[s7][0]} ജീവിതത്തെ സമീപിക്കുന്ന ഒരാൾ. ${SG[s7][1]}`}</p>
+ <h3>${t("നിങ്ങളെ ആകർഷിക്കുന്നത്","What draws you")}</h3><p>${en?`Venus in ${sg(ven)}: you are drawn to someone who moves ${TX.sign[ven][3]}.`:`ശുക്രൻ ${sg(ven)} രാശിയിൽ: ${SG[ven][0]} പെരുമാറുന്ന ഒരാളിലേക്ക് നിങ്ങൾക്ക് ആകർഷണം.`}</p>
+ <h3>${t("ബന്ധത്തിൽ","In the relationship")}</h3><p>${en?TX.planet.Venus.h[by.Venus.house-1]:ML.check.PL.Venus[6][by.Venus.house-1]}</p>
+ <p class="small">${t(`7-ാം ഭാവാധിപൻ ${bn(l7)} ${by[l7].house}-ാം ഭാവത്തിൽ.`,`The 7th lord, ${bn(l7)}, sits in house ${by[l7].house}.`)} ${t("ഇത് പാരമ്പര്യവായന മാത്രം. ഒരു യഥാർത്ഥ വ്യക്തിയെ ഈ ചിത്രവുമായി താരതമ്യം ചെയ്ത് വിലയിരുത്തരുത്.","This is a traditional reading only. Never judge a real person by comparing them with this drawing.")}</p>`;
+ $("ex").hidden=S.mine;return true}
+function lang(){document.documentElement.lang=S.lang;$("lang").value=S.lang;document.title=t(...X.title);document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(...X[e.dataset.t]));document.querySelectorAll("#as option").forEach(o=>o.textContent=t(...X[o.value]));document.querySelector(".top a").href="./#"+S.lang;
+ for(const k of["name","as","date","time","place"])$(k).value=S[k];
+ $("how").innerHTML=[["മുഖത്തിന്റെ ആകൃതി: 7-ാം ഭാവരാശിയുടെ തത്ത്വം (അഗ്നി, ഭൂമി, വായു, ജലം).","Face shape: the element of your 7th house sign (fire, earth, air or water)."],["കണ്ണുകൾ: ശുക്രൻ നിൽക്കുന്ന രാശി.","Eyes: the sign Venus is in."],["മുടി, പുരികം, താടി: 7-ാം ഭാവാധിപനും ചന്ദ്രനും.","Hair, brows and beard: the 7th lord and the Moon."],["ചിരി: 7-ാം ഭാവത്തിന്റെ ബലം.","Smile: the strength of the 7th house."],["പാരമ്പര്യഗ്രന്ഥങ്ങൾ പങ്കാളിയുടെ സ്വഭാവം വിവരിക്കുന്നുണ്ട്, മുഖം വരയ്ക്കുന്നില്ല. ഈ ചിത്രം ആ സൂചനകളിൽ നിന്നുള്ള ഒരു കലാവ്യാഖ്യാനം മാത്രം.","Classical texts describe a partner’s nature, not their face. This drawing is an artistic reading of those signs, nothing more."]].map(x=>`<p>${t(...x)}</p>`).join("");run()}
+const read=()=>{for(const k of["name","as","date","time","place"])S[k]=$(k).value;S.mine=true;save()};
+document.querySelector(".f").addEventListener("change",()=>{read();run()});
+$("go").onclick=()=>{read();if(run())$("out").scrollIntoView()};$("again").onclick=()=>{S.v=(S.v+1)%12;save();run()};
+$("lang").onchange=e=>{S.lang=e.target.value;save();lang()};$("print").onclick=()=>window.print();lang();
+}
+</script></body></html>

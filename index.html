@@ -28,7 +28,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-styl
 @media(max-width:700px){.desk{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band dark">
-<div class="nav"><a id="mlink" href="marriage.html" hidden>വിവാഹപ്പൊരുത്തം  Marriage matching</a></div>
+<div class="nav"><a id="mlink" href="marriage.html" hidden>വിവാഹപ്പൊരുത്തം  Marriage matching</a><a id="slink" href="soulmate.html" hidden>പങ്കാളിയുടെ ചിത്രം  Soulmate sketch</a></div>
 <label class="lang"><span id="l_lang">Language</span><select id="lang"></select></label>
 <div class="desk">
 <div><h1 id="h_title">Kundli maker</h1>
@@ -179,7 +179,7 @@ function turn(n){if(!doc)return;page=Math.max(0,Math.min(doc.pages.length-1,n));
 $("prev").onclick=()=>turn(page-1);$("next").onclick=()=>turn(page+1);$("jump").onchange=e=>turn(+e.target.value);$("parts").onclick=e=>{const b=e.target.closest("[data-p]");if(b)turn(+b.dataset.p)};
 $("zoom").onclick=()=>{const z=$("view").classList.toggle("big");$("zoom").textContent=tr(z?"fit":"enlarge");$("zoom").setAttribute("aria-pressed",z)};
 $("view").addEventListener("keydown",e=>{if(e.key==="ArrowRight")turn(page+1);if(e.key==="ArrowLeft")turn(page-1)});
-$("mlink").hidden=!live;let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch{}canSave()})();
+$("mlink").hidden=$("slink").hidden=!live;let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch{}canSave()})();
 $("save").onclick=async()=>{if(!doc)return;
  if(S.rlang==="ml"){$("print").innerHTML=doc.pages.map(p=>`<svg viewBox="0 0 595 842">${RP.svg(p)}</svg>`).join("");$("note").textContent=tr("print");const t=document.title;document.title="Jathakam";setTimeout(()=>{window.print();setTimeout(()=>document.title=t,1000)},150);return}
  const b=$("save"),nm=S.name.replace(/[^\p{L}\p{N} ]/gu,"").trim();b.disabled=true;
