@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ml"><head><meta charset="utf-8">
 <title>ജീവിതപങ്കാളിയുടെ ചിത്രം</title>
-<meta name="description" content="A for-fun pencil portrait drawn from your birth chart's 7th house and Venus, with the partner traits tradition links to them. Malayalam and English.">
+<meta name="description" content="A for-fun portrait drawn from your birth chart's 7th house and Venus, with the partner traits tradition links to them. Malayalam and English.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+Malayalam:wght@400;600;700&family=Mukta:wght@400;600&display=swap">
 <style>
@@ -43,7 +43,7 @@ label{display:block;font-size:14px}label.ck{display:flex;gap:10px;align-items:ce
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),KEY="soulmate-v1",SG=ML.check.SG;
-const X={home:["← ജാതകം","← Birth chart"],title:["ജീവിതപങ്കാളിയുടെ ചിത്രം","Soulmate sketch"],sub:["നിങ്ങളുടെ ജാതകത്തിലെ 7-ാം ഭാവവും ശുക്രനും പറയുന്ന പങ്കാളിയുടെ സ്വഭാവം, ഒരു പെൻസിൽ ചിത്രമായി. വിനോദത്തിന് മാത്രം.","The partner your chart’s 7th house and Venus describe, drawn as a pencil portrait. Just for fun."],
+const X={home:["← ജാതകം","← Birth chart"],title:["ജീവിതപങ്കാളിയുടെ ചിത്രം","Soulmate sketch"],sub:["നിങ്ങളുടെ ജാതകത്തിലെ 7-ാം ഭാവവും ശുക്രനും പറയുന്ന പങ്കാളിയുടെ സ്വഭാവം, ഒരു ഛായാചിത്രമായി. വിനോദത്തിന് മാത്രം.","The partner your chart’s 7th house and Venus describe, drawn as a portrait. Just for fun."],
 name:["പേര് (നിർബന്ധമില്ല)","Name (optional)"],as:["ചിത്രം വരയ്ക്കേണ്ടത്","Draw the partner as"],w:["സ്ത്രീ","A woman"],m:["പുരുഷൻ","A man"],date:["ജനനത്തീയതി","Birth date"],time:["ജനനസമയം","Birth time"],place:["ജനനസ്ഥലം","Birth place"],go:["ചിത്രം വരയ്ക്കുക","Draw the sketch"],again:["മറ്റൊരു രീതിയിൽ","Draw another version"],
 ex:["ഉദാഹരണ ജനനവിവരം. നിങ്ങളുടേത് നൽകുക. ഒന്നും പുറത്തേക്ക് അയയ്ക്കുന്നില്ല.","Example birth details. Enter your own. Nothing leaves this browser."],fun:["സാങ്കല്പിക ചിത്രം. ഒരു ജാതകത്തിനും യഥാർത്ഥ മുഖം കാണിക്കാനാവില്ല.","An imagined drawing. No chart can show a real person’s face."],
 hhow:["ഈ ചിത്രം എങ്ങനെ ഉണ്ടാക്കുന്നു","How this sketch is made"],print:["PDF ആയി സൂക്ഷിക്കുക","Save as PDF"]};
@@ -59,46 +59,53 @@ function chart(){const d=/^(\d{4})-(\d\d)-(\d\d)$/.exec(S.date),c=/^(\d\d):(\d\d
  const r=K.resolve(Date.UTC(+d[1],d[2]-1,+d[3],+c[1],+c[2]),pl[3]||"Asia/Kolkata");if(!r.length)throw t("ഈ സമയം അവിടെ ഉണ്ടായിട്ടില്ല.","That clock time did not happen there.");
  const ch=K.chart(Sky,r[0].utc,pl[1],pl[2],{ayan:"lahiri",node:"mean"});return{list:ch.list,c:RP.analyse(ch.list)}}
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
-// ---------- pencil portrait ----------
-function draw(F){const R=rng(F.seed),j=a=>a+(R()-.5)*2.4,P=(d,w=1.5,o=.75)=>[0,1].map(k=>`<path d="${d.replace(/-?\d+(\.\d+)?/g,v=>k?(+v+(R()-.5)*1.6).toFixed(1):v)}" fill="none" stroke="#2f2a26" stroke-width="${k?w*.6:w}" stroke-linecap="round" stroke-linejoin="round" opacity="${k?o*.55:o}"/>`).join(""),M=(x,y)=>`${x.toFixed(1)} ${y.toFixed(1)}`;
- const W=[66,64,58,70][F.face],top=96,chin=[300,296,314,306][F.face],jaw=[.78,.98,.7,.55][F.face],cy=[205,212,208,196][F.face];
- const side=s=>`C${M(150+s*W*.95,top)} ${M(150+s*W,top+55)} ${M(150+s*W,cy)} C${M(150+s*W,cy+50)} ${M(150+s*W*jaw,chin-12)} ${M(150,chin)}`;
- const face=`M150 ${top} ${side(1)} M150 ${top} ${side(-1)}`;let h=`<defs><filter id="pn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${F.seed%97}"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter><filter id="bl"><feGaussianBlur stdDeviation="9"/></filter><radialGradient id="pg" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fbf6ec"/><stop offset="1" stop-color="#e9dfcd"/></radialGradient></defs><rect width="300" height="400" fill="url(#pg)"/>`;
- for(let i=0;i<70;i++){const x=R()*300,y=R()*400;h+=`<path d="M${M(x,y)}l${M(4+R()*8,-2-R()*4)}" stroke="#2f2a26" stroke-width=".4" opacity=".06"/>`}
- h+=`<g filter="url(#pn)">`;
+// ---------- portrait ----------
+function draw(F){const R=rng(F.seed),M=(x,y)=>`${(+x).toFixed(1)} ${(+y).toFixed(1)}`,LN=(d,w,c,o)=>`<path d="${d}" fill="none" stroke="${c||"#2b211b"}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o??.8}"/>`,FL=(d,f,o)=>`<path d="${d}" fill="${f}" opacity="${o??1}"/>`;
+ const W=[64,63,57,68][F.face],top=96,chin=[300,296,314,306][F.face],jaw=[.78,.98,.7,.55][F.face],cy=[205,212,208,196][F.face],woman=F.woman;
+ const face=`M150 ${top} C${M(150+W*.95,top)} ${M(150+W,top+55)} ${M(150+W,cy)} C${M(150+W,cy+50)} ${M(150+W*jaw,chin-12)} ${M(150,chin)} C${M(150-W*jaw,chin-12)} ${M(150-W,cy+50)} ${M(150-W,cy)} C${M(150-W,top+55)} ${M(150-W*.95,top)} 150 ${top}Z`;
+ const hc=["#1f1712","#2c2018","#3a2a1e"][F.seed%3],sk=woman?["#f4e4d4","#d8bea6"]:["#efdcc8","#cfb197"];
+ let h=`<defs><radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#f7f1e6"/><stop offset="1" stop-color="#d9ccb8"/></radialGradient><radialGradient id="sk" cx=".45" cy=".38" r=".7"><stop offset="0" stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></radialGradient><linearGradient id="hr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hc}"/><stop offset="1" stop-color="#4a3829"/></linearGradient><radialGradient id="ir" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#7a5a3c"/><stop offset=".7" stop-color="#3b2716"/><stop offset="1" stop-color="#1a110b"/></radialGradient><linearGradient id="lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${woman?"#a2635a":"#9c7466"}"/><stop offset="1" stop-color="${woman?"#c08378":"#b48d7e"}"/></linearGradient><filter id="b4"><feGaussianBlur stdDeviation="4"/></filter><filter id="b8"><feGaussianBlur stdDeviation="8"/></filter><filter id="b2"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="${F.seed%89}"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .09 0"/></filter><clipPath id="fc"><path d="${face}"/></clipPath></defs><rect width="300" height="400" fill="url(#bg)"/>`;
  // back hair
- if(F.woman&&F.hair!==2){const L=F.hair===0?370:F.hair===1?318:0;let d="";for(const s of[-1,1])for(let k=0;k<8;k++){const o=k*3.2,wv=F.wavy?(k%2?9:-9):0,x1=150+s*(W+10+o*.6),x2=150+s*(W+8+o*.4+(F.wavy?6:0));if(!L)continue;d+=`M${M(150+s*(6+k*5),top-14+k*1.5)} C${M(150+s*(W+12+o*.3),top-14+o)} ${M(x1,cy-30)} ${M(x1+s*wv*.3,cy+30)} S${M(x2-s*wv,(cy+L)/2+40)} ${M(x2-s*(6+o*.5),L-o*1.5)} `}h+=`<path d="${d}" fill="none" stroke="#2f2a26" stroke-width=".9" opacity=".55"/>`}
- // shading
- h+=`<g filter="url(#bl)" opacity=".18"><ellipse cx="${150-W*.72}" cy="${cy+25}" rx="16" ry="38" fill="#3b3128"/><ellipse cx="${150+W*.72}" cy="${cy+25}" rx="16" ry="38" fill="#3b3128"/><ellipse cx="150" cy="${chin+22}" rx="${W*.6}" ry="16" fill="#3b3128"/></g>`;
- // neck and shoulders
- h+=P(`M${M(150-W*.42,chin-18)} C${M(150-W*.42,chin+20)} ${M(150-W*.45,chin+38)} ${M(150-W*.5,chin+48)} M${M(150+W*.42,chin-18)} C${M(150+W*.42,chin+20)} ${M(150+W*.45,chin+38)} ${M(150+W*.5,chin+48)} M${M(150-W*.5,chin+48)} C${M(90,chin+58)} ${M(40,chin+70)} ${M(14,400)} M${M(150+W*.5,chin+48)} C${M(210,chin+58)} ${M(260,chin+70)} ${M(286,400)}`,1.4);
- h+=F.woman?P(`M${M(150-W*.55,chin+52)} Q150 ${chin+88} ${M(150+W*.55,chin+52)}`,1,.5):P(`M${M(150-W*.35,chin+52)} L150 ${chin+80} L${M(150+W*.35,chin+52)}`,1.1,.55);
+ const nw=W*.42; const L=woman?(F.hair===0?372:F.hair===1?322:0):0,wv=F.wavy?10:2;
+ const BH=L?FL(`M150 ${top-20} C${M(150-W-34,top-16)} ${M(150-W-30,cy-10)} ${M(150-W-26-wv,cy+50)} C${M(150-W-22+wv,(cy+L)/2+30)} ${M(150-W-30-wv,L-30)} ${M(150-W*.6,L)} L${M(150-W*.55,chin-10)} L${M(150+W*.55,chin-10)} L${M(150+W*.6,L)} C${M(150+W+30+wv,L-30)} ${M(150+W+22-wv,(cy+L)/2+30)} ${M(150+W+26+wv,cy+50)} C${M(150+W+30,cy-10)} ${M(150+W+34,top-16)} 150 ${top-20}Z`,"url(#hr)"):"";h+=BH;
+ // shoulders and clothes
+ h+=FL(`M${M(150-nw,chin-30)} L${M(150-nw-2,chin+40)} C${M(90,chin+56)} ${M(30,chin+70)} 0 400 L300 400 C${M(270,chin+70)} ${M(210,chin+56)} ${M(150+nw+2,chin+40)} L${M(150+nw,chin-30)}Z`,sk[1]);
+ h+=`<g filter="url(#b8)" opacity=".45">${FL(`M${M(150-nw,chin-6)} Q150 ${chin+34} ${M(150+nw,chin-6)} L${M(150+nw,chin+14)} Q150 ${chin+40} ${M(150-nw,chin+14)}Z`,"#6b4a36")}</g>`;
+ h+=woman?FL(`M0 400 C${M(20,chin+78)} ${M(70,chin+62)} ${M(150-W*.75,chin+60)} Q150 ${chin+104} ${M(150+W*.75,chin+60)} C${M(230,chin+62)} ${M(280,chin+78)} 300 400Z`,["#5b3a4a","#3e4a5c","#6a5236"][F.seed%3],.92):FL(`M0 400 C${M(20,chin+76)} ${M(80,chin+60)} ${M(150-nw-6,chin+50)} L150 ${chin+92} L${M(150+nw+6,chin+50)} C${M(220,chin+60)} ${M(280,chin+76)} 300 400Z`,["#2f3a48","#e9e4da","#4a4038"][F.seed%3],.95)+LN(`M${M(150-nw-6,chin+50)} L150 ${chin+92} L${M(150+nw+6,chin+50)}`,1.2,"#1c140f",.5);
+ if(BH)h+=`<clipPath id="sd"><rect x="0" y="0" width="${150-nw-1}" height="400"/><rect x="${150+nw+1}" y="0" width="300" height="400"/></clipPath><g clip-path="url(#sd)">${BH}</g>`;
  // ears
- for(const s of[-1,1])h+=P(`M${M(150+s*W*.98,cy-22)} C${M(150+s*(W+14),cy-30)} ${M(150+s*(W+16),cy+8)} ${M(150+s*W*.98,cy+16)}`,1.3);
- h+=P(face,1.8,.85);
+ for(const s of[-1,1]){const d=`M${M(150+s*W*.97,cy-24)} C${M(150+s*(W+15),cy-32)} ${M(150+s*(W+17),cy+6)} ${M(150+s*W*.97,cy+18)}Z`;h+=FL(d,"url(#sk)")+LN(d,1,"#5a4030",.5)+LN(`M${M(150+s*(W+3),cy-14)} q${M(s*7,4)} ${M(s*2,16)}`,1,"#6b4a36",.4)}
+ // face
+ h+=FL(face,"url(#sk)");
+ const ey=cy-18,ex=[33,31,34,32][F.eye],es=[13,14,15.5,14.5][F.eye],eh=[4.6,5.4,6.2,6.8][F.eye],tilt=[-2.5,0,-1,1.5][F.eye],ny=cy+24,my=ny+27,mw=woman?17:20,sm=F.smile;
+ // soft modelling
+ h+=`<g clip-path="url(#fc)"><g filter="url(#b8)" opacity=".5">${[[150-W,cy-10,16,70],[150+W,cy-10,16,70],[150-W*.62,cy+42,13,24],[150+W*.62,cy+42,13,24],[150,chin+2,W*.55,12]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#8a5f45"/>`).join("")}</g><g filter="url(#b4)" opacity=".45">${[-1,1].map(s=>`<ellipse cx="${150+s*ex}" cy="${ey-6}" rx="${es+5}" ry="${eh+6}" fill="#8a5f45"/>`).join("")}<path d="M${M(144,ey+2)} C${M(140,ny-14)} ${M(137,ny-2)} ${M(139,ny+6)} L${M(145,ny+6)} C${M(146,ny-6)} ${M(147,ny-14)} ${M(148,ey+2)}Z" fill="#8a5f45"/><ellipse cx="150" cy="${my+12}" rx="${mw*.7}" ry="5" fill="#8a5f45"/></g><g filter="url(#b8)" opacity=".5"><ellipse cx="150" cy="${top+30}" rx="${W*.5}" ry="20" fill="#fff8ee"/><ellipse cx="150" cy="${ny-6}" rx="5" ry="18" fill="#fff8ee"/>${[-1,1].map(s=>`<ellipse cx="${150+s*W*.55}" cy="${cy+18}" rx="12" ry="9" fill="${woman?"#e6a8a0":"#fff2e4"}"/>`).join("")}</g></g>`;
+ h+=LN(face,1.1,"#4a3426",.55);
  // eyes
- const ey=cy-18,ex=[33,31,34,32][F.eye],es=[13,14,16,15][F.eye],eh=[4.4,5.6,6.4,7][F.eye],tilt=[-2.5,0,-1,1.5][F.eye];
- for(const s of[-1,1]){const x=150+s*ex,a=x-s*es,b=x+s*es;h+=P(`M${M(a,ey+tilt*0)} Q${M(x,ey-eh*2)} ${M(b,ey-tilt)} Q${M(x,ey+eh*1.25)} ${M(a,ey)}`,1.4,.9);
-  h+=`<circle cx="${x+s*1.2}" cy="${ey-eh*.25}" r="${eh*.95}" fill="#2f2a26" opacity=".72"/><circle cx="${x+s*1.2-1.5}" cy="${ey-eh*.6}" r="1.4" fill="#fbf6ec"/>`;
-  if(F.woman)h+=P(`M${M(b,ey-tilt)} l${M(s*4,-3)} M${M(b-s*3,ey-tilt-eh*.9)} l${M(s*3,-3)}`,.9,.7);
-  const by=ey-eh*2-[10,8,11,9][F.brow],bw=F.woman?1.3:2.6;h+=P(`M${M(x-s*es*1.15,by+4)} Q${M(x-s*2,by-[5,2,6,3][F.brow])} ${M(x+s*es*1.1,by+[1,4,2,3][F.brow])}`,bw,.8)}
+ for(const s of[-1,1]){const x=150+s*ex,a=x-s*es,b=x+s*es,up=`M${M(a,ey)} Q${M(x-s*2,ey-eh*2.1)} ${M(b,ey-tilt)}`,al=`${up} Q${M(x,ey+eh*1.3)} ${M(a,ey)}Z`,id="e"+(s+1);
+  h+=`<clipPath id="${id}"><path d="${al}"/></clipPath>`+FL(al,"#f6efe6")+`<g clip-path="url(#${id})"><circle cx="${x+s*1}" cy="${ey-eh*.35}" r="${eh*1.15}" fill="url(#ir)"/><circle cx="${x+s*1}" cy="${ey-eh*.35}" r="${eh*.45}" fill="#0d0805"/><path d="${up} L${M(b,ey-tilt-8)} L${M(a,ey-8)}Z" fill="#5a3b28" opacity=".35" filter="url(#b2)"/></g><circle cx="${x+s*1-1.8}" cy="${ey-eh*.8}" r="1.3" fill="#fff"/>`;
+  h+=LN(up,woman?2.4:1.9,"#1a110b",.9)+LN(`M${M(a+s*2,ey+1)} Q${M(x,ey+eh*1.4)} ${M(b-s*2,ey-tilt+1)}`,.7,"#5a3b28",.45)+LN(`M${M(a+s*1,ey-eh*1.2)} Q${M(x-s*1,ey-eh*2.9)} ${M(b-s*1,ey-tilt-eh*1.4)}`,.8,"#6b4a36",.5);
+  if(woman)for(let k=0;k<6;k++){const u=.35+k*.12,px=a+(b-a)*u,py=ey-eh*2.1*4*u*(1-u)*.5-tilt*u;h+=LN(`M${M(px,py)} l${M(s*(1+k*.5),-3-k*.3)}`,.8,"#1a110b",.8)}
+  const by=ey-eh*2-[10,8,11,9][F.brow],bt=woman?1:1.9;let bd="";for(let k=0;k<22;k++){const u=k/21,px=x-s*es*1.15+s*es*2.25*u,py=by+4-[5,2,6,3][F.brow]*4*u*(1-u)*1.2+u*[1,4,2,3][F.brow]-3;bd+=`M${M(px,py+(1-u)*bt*2)} l${M(s*(2.5+R()),-(1.5+(1-u)*bt*1.6)-R())} `}h+=LN(bd,woman?.9:1.2,"#24180f",.85)}
  // nose
- const ny=cy+22;h+=P(`M${M(144,ey+4)} C${M(142,ny-12)} ${M(140,ny-4)} ${M(141,ny)} M${M(140,ny+2)} q${M(-4,2,)} ${M(0,5)} M${M(160,ny+2)} q${M(4,2)} ${M(0,5)} M${M(145,ny+7)} q5 3 10 0`,1.1,.65);
+ h+=LN(`M${M(141,ny+3)} q-5 2 -1 7 q4 2 6 -1`,1,"#4a3426",.6)+LN(`M${M(159,ny+3)} q5 2 1 7 q-4 2 -6 -1`,1,"#4a3426",.6)+`<ellipse cx="144" cy="${ny+8}" rx="2.6" ry="1.4" fill="#3a2418" opacity=".7"/><ellipse cx="156" cy="${ny+8}" rx="2.6" ry="1.4" fill="#3a2418" opacity=".7"/>`+LN(`M${M(146,ey+6)} C${M(143,ny-12)} ${M(141,ny-6)} ${M(141,ny-1)}`,.8,"#6b4a36",.35);
  // mouth
- const my=ny+28,mw=F.woman?19:21,sm=F.smile;h+=P(`M${M(150-mw,my)} Q150 ${my+4+sm*5} ${M(150+mw,my)}`,1.5,.85)+P(`M${M(150-mw*.85,my)} Q${M(144,my-6)} 150 ${my-3} Q${M(156,my-6)} ${M(150+mw*.85,my)}`,1,.5)+(F.woman?P(`M${M(150-mw*.7,my+3+sm*2)} Q150 ${my+12+sm*4} ${M(150+mw*.7,my+3+sm*2)}`,.9,.4):"");
- if(sm>1)for(const s of[-1,1])h+=P(`M${M(150+s*(mw+4),my-6)} q${M(s*3,5)} 0 ${11}`,.8,.4);
+ const ul=`M${M(150-mw,my)} Q${M(150-mw*.5,my-6)} ${M(146,my-6.5)} Q150 ${my-4} ${M(154,my-6.5)} Q${M(150+mw*.5,my-6)} ${M(150+mw,my)} Q150 ${my+2+sm*2} ${M(150-mw,my)}Z`,ll=`M${M(150-mw,my)} Q150 ${my+2+sm*2} ${M(150+mw,my)} Q${M(150+mw*.6,my+(woman?11:8)+sm)} 150 ${my+(woman?11.5:8.5)+sm} Q${M(150-mw*.6,my+(woman?11:8)+sm)} ${M(150-mw,my)}Z`;
+ h+=FL(ul,"url(#lp)",.95)+FL(ll,"url(#lp)",.8)+LN(`M${M(150-mw,my)} Q150 ${my+2+sm*2} ${M(150+mw,my)}`,1.2,"#3a1f18",.75)+`<ellipse cx="150" cy="${my+5+sm}" rx="${mw*.35}" ry="1.6" fill="#fff" opacity=".35" filter="url(#b2)"/>`;
+ if(sm>1)for(const s of[-1,1])h+=LN(`M${M(150+s*(mw+3),my-2)} q${M(s*2,3)} ${M(s*1,7)}`,.8,"#6b4a36",.4);
  // front hair
- if(F.woman){if(F.hair===2)h+=`<ellipse cx="150" cy="${top-24}" rx="25" ry="20" fill="none" stroke="#2f2a26" stroke-width="1.3" opacity=".7"/><path d="M130 ${top-26} q20 -14 40 0 M134 ${top-16} q16 -10 32 0" fill="none" stroke="#2f2a26" stroke-width=".8" opacity=".5"/>`;
-  const px=150+(F.part?-12:4);let d="";for(const s of[-1,1])for(let k=0;k<7;k++){const o=k*3.5;d+=`M${M(px,top-12+k*.6)} C${M(px+s*(W*.55+o),top-16+o*.4)} ${M(150+s*(W+6),top+12+o)} ${M(150+s*(W+3-o*.3),cy-18+o*1.6)} `}h+=P(d,1,.6)}
- else{const ht=top-8;let d=`M${M(150-W-1,cy-34)} C${M(150-W-6,ht-26)} ${M(150+W+6,ht-26)} ${M(150+W+1,cy-34)} M${M(150-W+6,top+24)} Q150 ${top+(F.part?4:12)} ${M(150+W-6,top+24)}`;for(let k=0;k<14;k++){const x=150-W+10+k*(W*2-20)/13,y0=top+20-Math.sin(k/13*Math.PI)*8;d+=` M${M(x,y0)} q${M(3+R()*3,-12)} ${M(8+R()*4,-24-Math.sin(k/13*Math.PI)*8)}`}h+=P(d,1.1,.6);
-  if(F.beard){for(let i=0;i<260;i++){const a=Math.PI*(.12+R()*.76),r=.82+R()*.2,x=150+Math.cos(a)*W*r*(1-(F.beard>1?0:.15)),y=cy+20+Math.sin(a)*(chin-cy-12)*r;if(y>my-14&&!(Math.abs(x-150)<mw+3&&y<my+8))h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r=".7" fill="#2f2a26" opacity="${F.beard>1?.5:.25}"/>`}
-   if(F.beard>1)h+=P(`M${M(150-mw-6,my-9)} Q150 ${my-17} ${M(150+mw+6,my-9)}`,2.4,.55)}}
- h+=`</g><text x="284" y="390" text-anchor="end" font-family="Marcellus,serif" font-size="11" fill="#6b5c4c">${esc(F.sig)}</text>`;return h}
+ if(woman){const px=150+(F.part?-12:5);for(const s of[-1,1])h+=FL(`M${M(px,top-18)} C${M(px+s*W*.7,top-22)} ${M(150+s*(W+12),top+4)} ${M(150+s*(W+6),cy+(F.hair===2?-20:10))} L${M(150+s*(W-4),cy-24)} C${M(150+s*(W-6),top+42)} ${M(150+s*W*.5,top+22)} ${M(px,top+8)}Z`,"url(#hr)");
+  if(F.hair===2)h+=`<ellipse cx="150" cy="${top-26}" rx="26" ry="21" fill="url(#hr)"/>`;
+  let d="";for(let k=0;k<26;k++){const s=k%2?1:-1,o=(k>>1)*3.4;d+=`M${M(px,top-14+o*.2)} C${M(px+s*(W*.55+o*.5),top-16+o*.6)} ${M(150+s*(W+8),top+10+o)} ${M(150+s*(W+3+(L?o*.15:0)),cy-6+o*(L?3:1))} `}h+=LN(d,.6,"#8a6a52",.45)}
+ else{const cap=`M${M(150-W-1,cy-26)} C${M(150-W-8,top-34)} ${M(150+W+8,top-34)} ${M(150+W+1,cy-26)} L${M(150+W-5,cy-34)} C${M(150+W-6,top+36)} ${M(150+W*.4,top+20+(F.part?-6:2))} 150 ${top+22} C${M(150-W*.4,top+20)} ${M(150-W+6,top+36)} ${M(150-W+5,cy-34)}Z`;h+=FL(cap,"url(#hr)")+`<clipPath id="hcp"><path d="${cap}"/></clipPath>`;let d="";for(let k=0;k<30;k++){const x=150-W+6+R()*(W*2-12);d+=`M${M(x,top+18-R()*6)} q${M(3,-10)} ${M(8+R()*5,-26+R()*8)} `}h+=`<g clip-path="url(#hcp)">${LN(d,.6,"#7a5c46",.5)}</g>`;
+  if(F.beard){h+=`<g clip-path="url(#fc)"><path d="M${M(150-W,cy+8)} C${M(150-W,chin-10)} ${M(150-30,chin+4)} 150 ${chin+4} C${M(150+30,chin+4)} ${M(150+W,chin-10)} ${M(150+W,cy+8)} L${M(150+W*.7,cy+20)} C${M(150+W*.6,my+16)} ${M(150+mw+6,my+4)} ${M(150+mw+6,my-8)} Q150 ${my-16} ${M(150-mw-6,my-8)} C${M(150-mw-6,my+4)} ${M(150-W*.6,my+16)} ${M(150-W*.7,cy+20)}Z" fill="${hc}" opacity="${F.beard>1?.75:.28}" filter="url(#b2)"/></g>`;
+   if(F.beard>1){let d2="";for(let i=0;i<180;i++){const u=R(),x=150-W*.8+u*W*1.6,y=my+6+R()*(chin-my-4)*(1-Math.abs(u-.5)*.8);d2+=`M${M(x,y)} l${M(R()-.5,3)} `}h+=LN(d2,.6,"#100a06",.5)}}}
+ h+=`<rect width="300" height="400" filter="url(#gr)"/><text x="284" y="390" text-anchor="end" font-family="Marcellus,serif" font-size="11" fill="#f3e9da" opacity=".8">${esc(F.sig)}</text>`;return h}
 let ch=null;
 function run(){try{ch=chart();$("msg").innerHTML="";$("out").hidden=false}catch(e){if(typeof e!=="string")console.error(e);$("out").hidden=true;$("msg").innerHTML=`<div class="warn">${esc(typeof e==="string"?e:t("കണക്കുകൂട്ടാനായില്ല.","The calculation failed."))}</div>`;return false}
  const{list,c}=ch,by=c.by,s7=c.sign(7),l7=c.lord(7),ven=by.Venus.sign,mars=by.Mars.sign,mo=by.Moon.sign,woman=S.as==="w",v=S.v,sc=c.score(7);
  const F={woman,seed:Math.round(list[0].lon*997+by.Venus.lon*131)+v*7919,face:el(s7),eye:el(ven),brow:el(woman?mars:by[l7].sign),hair:(el(by[l7].sign)+v)%3,wavy:[3,2].includes(el(mo)),part:v%2,smile:sc>=2?2:sc>=0?1:0,beard:(el(by[l7].sign)+v)%3,sig:t("ജാതകചിത്രം","Kundli sketch")};
- $("art").innerHTML=draw(F);$("art").setAttribute("aria-label",t("ജാതകത്തിൽ നിന്ന് വരച്ച സാങ്കല്പിക പങ്കാളിയുടെ പെൻസിൽ ചിത്രം","An imagined pencil portrait of a partner drawn from the chart"));
+ $("art").innerHTML=draw(F);$("art").setAttribute("aria-label",t("ജാതകത്തിൽ നിന്ന് വരച്ച സാങ്കല്പിക പങ്കാളിയുടെ പെൻസിൽ ചിത്രം","An imagined portrait of a partner drawn from the chart"));
  const FN=[["ഹൃദയാകൃതിയിലുള്ള, ഉറച്ച മുഖം","heart-shaped, strong face"],["ചതുരാകൃതിയിലുള്ള, ശാന്തമായ മുഖം","square, steady face"],["നീണ്ട, ഉയരമുള്ള മുഖം","long, slender face"],["വട്ടമുഖം, മൃദുഭാവം","round, gentle face"]],EN=[["തീക്ഷ്ണമായ കണ്ണുകൾ","bright, sharp eyes"],["ശാന്തമായ കണ്ണുകൾ","calm, steady eyes"],["ചിരിക്കുന്ന കണ്ണുകൾ","lively, smiling eyes"],["വലിയ, ആഴമുള്ള കണ്ണുകൾ","large, deep eyes"]];
  const n=esc(S.name.trim());$("head").textContent=n?t(`${n}യുടെ ജാതകം വരച്ച പങ്കാളി`,`The partner ${n}’s chart describes`):t("നിങ്ങളുടെ ജാതകം വരച്ച പങ്കാളി","The partner your chart describes");
  $("tags").innerHTML=[t(...FN[el(s7)]),t(...EN[el(ven)]),t(`7-ാം ഭാവം: ${sg(s7)}`,`7th house: ${sg(s7)}`),t(`ശുക്രൻ: ${sg(ven)}`,`Venus: ${sg(ven)}`)].map(x=>`<span class="tag">${x}</span>`).join("");
